@@ -1,0 +1,2527 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>街市揀餸王</title>
+    <meta name="description" content="學識睇、聞、摸，唔使再俾人搵笨。36 樣街市食材圖鑑、四種揀餸遊戲、每日挑戰同全球排行榜，全部免費。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="街市揀餸王" />
+    <meta property="og:title" content="街市揀餸王" />
+    <meta property="og:description" content="學識睇、聞、摸，唔使再俾人搵笨。36 樣食材圖鑑＋揀餸遊戲＋每日挑戰，全部免費。" />
+    <meta property="og:image" content="assets/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="600" />
+    <meta property="og:image:alt" content="紙藝街市場景：菜檔、魚檔同乾貨檔" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="街市揀餸王" />
+    <meta name="twitter:description" content="學識睇、聞、摸，唔使再俾人搵笨。36 樣食材圖鑑＋揀餸遊戲＋每日挑戰，全部免費。" />
+    <meta name="twitter:image" content="assets/og-cover.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+      :root{
+        color-scheme: light dark;
+        --bg:#f6edd7; --bg2:#efe0c0;
+        --card:#fffaf0; --card2:#fdf3dc;
+        --ink:#3d2b1a; --ink-soft:#6d5638;
+        --line:#4a3520;
+        --green:#4e7a3a; --green-d:#3c612c; --leaf:#6da34a;
+        --red:#cf4a2c; --red-d:#a83a20;
+        --gold:#e9a13b; --gold-d:#c07f1d;
+        --teal:#2e7d74;
+        --shadow:rgba(146,104,52,.38);
+        --shadow-soft:rgba(120,84,40,.18);
+        --bad:#b3402a; --good:#4e7a3a;
+        --tape:rgba(233,161,59,.55);
+        --field:#fdf6e3;
+        --nav-h:64px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#221a12; --bg2:#2a2013;
+          --card:#372a1a; --card2:#2f2415;
+          --ink:#f3e6c8; --ink-soft:#cbb488;
+          --line:#0f0a05;
+          --green:#7fae56; --green-d:#679645; --leaf:#8fbc63;
+          --red:#e0684a; --red-d:#c04e30;
+          --gold:#eda93f; --gold-d:#cf8c24;
+          --teal:#4fae9f;
+          --shadow:rgba(0,0,0,.5);
+          --shadow-soft:rgba(0,0,0,.35);
+          --bad:#e0684a; --good:#8fbc63;
+          --tape:rgba(237,169,63,.4);
+          --field:#2c2113;
+        }
+      }
+      html{ scroll-behavior:smooth; overflow-x:clip; scroll-padding-bottom:calc(var(--nav-h) + 18px); }
+      body{
+        margin:0; color:var(--ink); overflow-x:clip;
+        font-family:"Noto Sans TC", system-ui, sans-serif;
+        background:
+          radial-gradient(1200px 500px at 85% -5%, var(--bg2), transparent 60%),
+          radial-gradient(900px 480px at -10% 30%, var(--bg2), transparent 55%),
+          repeating-linear-gradient(0deg, transparent 0 26px, rgba(120,84,40,.045) 26px 27px),
+          var(--bg);
+        min-height:100vh;
+      }
+      .hand{ font-family:"LXGW WenKai TC","Noto Sans TC",serif; }
+      #app{ max-width:1060px; margin:0 auto; padding:0 14px calc(var(--nav-h) + 30px); }
+      button{ font-family:inherit; color:inherit; cursor:pointer; }
+      :focus-visible{ outline:3px solid var(--gold); outline-offset:2px; border-radius:6px; }
+
+      /* ---------- 紙藝通用 ---------- */
+      .paper{
+        background:
+          repeating-linear-gradient(93deg, transparent 0 7px, rgba(120,84,40,.028) 7px 8px),
+          var(--card);
+        border:2px solid var(--line);
+        border-radius:4px 16px 5px 15px;
+        box-shadow:4px 5px 0 var(--shadow), 0 14px 28px -18px var(--shadow-soft);
+        position:relative;
+      }
+      .paper.flat{ border-radius:12px 4px 13px 5px; }
+      .tape::after{
+        content:""; position:absolute; top:-11px; left:50%; width:86px; height:22px;
+        transform:translateX(-50%) rotate(-2.5deg);
+        background:var(--tape);
+        border-left:2px dashed rgba(255,255,255,.35); border-right:2px dashed rgba(255,255,255,.35);
+        border-radius:2px; pointer-events:none;
+      }
+      .btn{
+        display:inline-flex; align-items:center; justify-content:center; gap:8px;
+        border:2px solid var(--line); border-radius:12px 4px 12px 4px;
+        background:var(--card); color:var(--ink);
+        font-weight:700; font-size:1rem; padding:10px 18px; min-height:44px;
+        box-shadow:3px 3px 0 var(--shadow);
+        transition:transform .12s cubic-bezier(.2,.9,.3,1.4), box-shadow .12s;
+        text-decoration:none; user-select:none;
+      }
+      .btn:active{ transform:translate(2px,2px) scale(.98); box-shadow:1px 1px 0 var(--shadow); }
+      .btn.primary{ background:var(--green); color:#fff8ea; }
+      .btn.primary:active{ background:var(--green-d); }
+      .btn.red{ background:var(--red); color:#fff6ec; }
+      .btn.gold{ background:var(--gold); color:#3d2b1a; }
+      .btn.ghost{ box-shadow:none; border-style:dashed; }
+      .btn:disabled{ opacity:.45; pointer-events:none; }
+      .btn.sm{ min-height:38px; padding:6px 12px; font-size:.9rem; }
+      .chip{
+        display:inline-flex; align-items:center; gap:6px;
+        border:2px solid var(--line); border-radius:999px;
+        background:var(--card2); padding:4px 12px; font-weight:700; font-size:.86rem;
+        box-shadow:2px 2px 0 var(--shadow);
+      }
+      .stamp{
+        display:inline-block; border:3px double currentColor; border-radius:8px;
+        padding:2px 10px; font-weight:900; letter-spacing:.14em; transform:rotate(-4deg);
+      }
+      h1,h2,h3{ font-family:"LXGW WenKai TC","Noto Sans TC",serif; margin:0; line-height:1.25; }
+      .sec-title{ font-size:1.45rem; font-weight:700; display:flex; align-items:center; gap:10px; }
+      .sec-title .bar{ width:10px; height:26px; background:var(--red); border:2px solid var(--line); border-radius:3px; transform:rotate(3deg); flex:none; }
+      .muted{ color:var(--ink-soft); }
+      .small{ font-size:.86rem; }
+
+      /* ---------- 視圖切換（motion-design：紙頁滑入＋ overshoot） ---------- */
+      .view{ display:none; }
+      .view.on{ display:block; animation:viewIn .45s cubic-bezier(.22,.9,.28,1) both; }
+      @keyframes viewIn{ from{ opacity:0; transform:translateY(16px) rotate(.35deg); } to{ opacity:1; transform:none; } }
+      .rise{ animation:riseIn .5s cubic-bezier(.2,.9,.3,1.25) both; animation-delay:calc(var(--i,0)*60ms); }
+      @keyframes riseIn{ from{ opacity:0; transform:translateY(18px) rotate(-1deg) scale(.97); } to{ opacity:1; transform:none; } }
+      .pop{ animation:popIn .38s cubic-bezier(.2,.9,.3,1.6) both; }
+      @keyframes popIn{ 0%{ transform:scale(.6); opacity:0; } 100%{ transform:scale(1); opacity:1; } }
+      .shake{ animation:shakeX .38s ease-in-out; }
+      @keyframes shakeX{ 0%,100%{transform:translateX(0)} 20%{transform:translateX(-9px)} 45%{transform:translateX(8px)} 70%{transform:translateX(-5px)} 88%{transform:translateX(3px)} }
+      .wiggle{ animation:wiggle 2.6s ease-in-out infinite; transform-origin:50% 90%; }
+      @keyframes wiggle{ 0%,100%{ transform:rotate(-1.4deg);} 50%{ transform:rotate(1.4deg);} }
+      @media (prefers-reduced-motion: reduce){
+        *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+        html{ scroll-behavior:auto; }
+      }
+
+      /* ---------- 主頁 hero ---------- */
+      .hero{ margin-top:14px; padding:10px 10px 14px; }
+      .hero-stage{
+        position:relative; border:2px solid var(--line); border-radius:10px 3px 12px 4px;
+        overflow:hidden; background:linear-gradient(180deg,#bfe0ee 0%, #dceec9 55%, #efe0b8 100%);
+        aspect-ratio:16/8.2; min-height:210px;
+        /* width 一定要 definite：若 width:auto，min-height 會經 aspect-ratio
+           反推出闊度（210×16/8.2≈410px），喺手機會撐爆容器、裁走右邊元素 */
+        width:100%; max-width:100%; min-width:0;
+      }
+      #gl{ position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:pan-y; }
+      .hero-fallback{ position:absolute; inset:0; display:none; align-items:center; justify-content:center; font-size:4.4rem; }
+      .hero-stage.no3d .hero-fallback{ display:flex; }
+      .hero-stage.no3d #gl{ display:none; }
+      .hero-title{
+        position:absolute; left:14px; top:12px; z-index:3; pointer-events:none;
+        background:var(--card); border:2px solid var(--line); border-radius:4px 14px 5px 13px;
+        box-shadow:4px 4px 0 var(--shadow); padding:10px 16px 12px; transform:rotate(-1.6deg);
+        max-width:min(78%,430px);
+      }
+      .hero-title h1{ font-size:clamp(1.7rem,6vw,2.5rem); font-weight:700; letter-spacing:.04em; }
+      .hero-title p{ margin:4px 0 0; font-size:.92rem; color:var(--ink-soft); font-weight:500; }
+      .hero-badge{
+        position:absolute; right:12px; top:12px; z-index:3; color:var(--red);
+        background:var(--card); padding:5px 12px; font-size:.95rem;
+      }
+      .hero-hint{ position:absolute; right:12px; bottom:10px; z-index:3; font-size:.78rem; background:rgba(255,250,240,.88); border:2px solid var(--line); border-radius:999px; padding:3px 10px; font-weight:700; max-width:calc(100% - 24px); text-align:center; }
+      /* 窄屏：標題卡要讓返右上角「全部免費」徽章嘅位，唔好疊住 */
+      @media (max-width:600px){
+        .hero-title{ max-width:calc(100% - 128px); padding:9px 13px 10px; }
+        .hero-badge{ font-size:.88rem; }
+      }
+      @media (prefers-color-scheme: dark){ .hero-hint{ background:rgba(40,30,16,.9);} }
+      .stat-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+      .stat{ flex:1 1 140px; padding:10px 14px; display:flex; align-items:center; gap:12px; }
+      .stat .num{ font-size:1.5rem; font-weight:900; font-family:"LXGW WenKai TC",serif; }
+      .stat .lbl{ font-size:.82rem; color:var(--ink-soft); font-weight:700; }
+      .rank-name{ color:var(--red-d); font-weight:900; }
+      @media (prefers-color-scheme: dark){ .rank-name{ color:var(--gold);} }
+
+      .ticker{ margin-top:14px; padding:12px 16px; overflow:hidden; }
+      .ticker h2{ font-size:1.12rem; margin-bottom:8px; }
+      .ticker .row{ display:flex; gap:8px; flex-wrap:wrap; }
+      .season-chip{ cursor:pointer; border:2px solid var(--line); background:var(--card2); border-radius:999px; padding:7px 13px; font-weight:700; font-size:.92rem; min-height:38px; box-shadow:2px 2px 0 var(--shadow); transition:transform .12s; }
+      .season-chip:active{ transform:scale(.95); }
+
+      .mode-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+      @media (min-width:760px){ .mode-grid{ grid-template-columns:repeat(4,1fr); } }
+      .mode-card{ padding:16px 14px 14px; text-align:left; width:100%; }
+      .mode-card .art{ height:86px; display:flex; align-items:flex-end; justify-content:center; }
+      .mode-card .art svg{ height:86px; width:auto; max-width:100%; }
+      .mode-card h3{ font-size:1.18rem; margin-top:8px; }
+      .mode-card p{ margin:4px 0 0; font-size:.85rem; color:var(--ink-soft); line-height:1.45; }
+      .mode-card .go{ margin-top:10px; font-weight:900; color:var(--red-d); font-size:.9rem; }
+      @media (prefers-color-scheme: dark){ .mode-card .go{ color:var(--gold);} }
+
+      .tip-card{ margin-top:14px; padding:16px 18px; }
+      .tip-card h2{ font-size:1.15rem; margin-bottom:6px; }
+      .tip-card p{ margin:0; line-height:1.65; }
+
+      /* ---------- 圖鑑 ---------- */
+      .toolbar{ display:flex; gap:8px; flex-wrap:wrap; margin:16px 0 12px; }
+      .cat-btn{ border:2px solid var(--line); background:var(--card); border-radius:999px; padding:8px 16px; font-weight:700; min-height:40px; box-shadow:2px 2px 0 var(--shadow); }
+      .cat-btn.on{ background:var(--green); color:#fff8ea; }
+      .food-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+      @media (min-width:680px){ .food-grid{ grid-template-columns:repeat(3,1fr); } }
+      @media (min-width:980px){ .food-grid{ grid-template-columns:repeat(4,1fr); } }
+      .food-card{ padding:12px 12px 12px; text-align:left; width:100%; }
+      .food-card .pic{ border:2px solid var(--line); border-radius:8px 3px 9px 3px; background:linear-gradient(180deg,#fdf6e0,#f3e3ba); overflow:hidden; }
+      @media (prefers-color-scheme: dark){ .food-card .pic{ background:linear-gradient(180deg,#4a3a22,#3a2d18); } }
+      .food-card .pic svg{ display:block; width:100%; height:auto; }
+      .food-card h3{ font-size:1.12rem; margin-top:9px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+      .food-card .meta{ font-size:.82rem; color:var(--ink-soft); margin-top:3px; line-height:1.5; }
+      .season-dot{ font-size:.72rem; font-weight:900; border:2px solid var(--line); border-radius:999px; padding:1px 8px; background:var(--gold); color:#3d2b1a; }
+      .season-dot.off{ background:var(--card2); color:var(--ink-soft); }
+
+      /* ---------- 詳情彈窗 ---------- */
+      .sheet-wrap{ position:fixed; inset:0; z-index:60; display:none; }
+      .sheet-wrap.on{ display:block; }
+      .sheet-bg{ position:absolute; inset:0; background:rgba(46,30,12,.5); animation:fadeIn .25s both; }
+      @keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+      .sheet{
+        position:absolute; left:50%; bottom:0; transform:translateX(-50%);
+        width:min(680px,100%); max-height:92vh; overflow-y:auto;
+        border-radius:18px 6px 0 0; padding:20px 18px calc(20px + env(safe-area-inset-bottom));
+        animation:sheetUp .42s cubic-bezier(.2,.9,.3,1.15) both;
+      }
+      @keyframes sheetUp{ from{ transform:translate(-50%,60px); opacity:0;} to{ transform:translate(-50%,0); opacity:1;} }
+      .sheet .pic{ border:2px solid var(--line); border-radius:10px 4px 11px 4px; background:linear-gradient(180deg,#fdf6e0,#f3e3ba); overflow:hidden; }
+      @media (prefers-color-scheme: dark){ .sheet .pic{ background:linear-gradient(180deg,#4a3a22,#3a2d18); } }
+      .sheet .pic svg{ display:block; width:100%; height:auto; }
+      .sheet-head{ display:flex; align-items:flex-start; gap:10px; margin-top:12px; }
+      .sheet-head h2{ font-size:1.6rem; flex:1; }
+      .x-btn{ flex:none; width:44px; height:44px; border-radius:50%; border:2px solid var(--line); background:var(--card2); font-size:1.15rem; font-weight:900; box-shadow:2px 2px 0 var(--shadow); }
+      .sense-grid{ display:grid; gap:10px; margin-top:14px; }
+      @media (min-width:640px){ .sense-grid{ grid-template-columns:repeat(3,1fr); } }
+      .sense{ padding:12px 13px; }
+      .sense h3{ font-size:1.05rem; display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+      .sense h3 svg{ width:24px; height:24px; flex:none; }
+      .sense p{ margin:0; font-size:.92rem; line-height:1.6; }
+      .sense.look{ background:var(--card); } .sense.smell{ background:var(--card2); } .sense.touch{ background:var(--card); }
+      .bad-box{ margin-top:12px; padding:12px 14px; border:2px dashed var(--red); border-radius:12px 4px 12px 4px; background:var(--card); }
+      .bad-box h3{ color:var(--red-d); font-size:1.02rem; margin-bottom:5px; }
+      @media (prefers-color-scheme: dark){ .bad-box h3{ color:var(--red);} }
+      .bad-box ul{ margin:0; padding-left:20px; line-height:1.65; font-size:.93rem; }
+      .months{ display:grid; grid-template-columns:repeat(12,1fr); gap:4px; margin-top:8px; }
+      .months span{ text-align:center; font-size:.78rem; font-weight:700; padding:6px 0; border:2px solid var(--line); border-radius:6px 2px 6px 2px; background:var(--card2); color:var(--ink-soft); }
+      .months span.in{ background:var(--green); color:#fff8ea; }
+      .months span.now{ outline:3px solid var(--gold); outline-offset:1px; }
+      .price-line{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px; }
+      .sheet-actions{ display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }
+
+      /* ---------- 遊戲 ---------- */
+      .game-head{ display:flex; align-items:center; gap:10px; margin-top:14px; flex-wrap:wrap; }
+      .game-head h2{ font-size:1.4rem; flex:1; min-width:140px; }
+      .back-btn{ min-height:44px; }
+      .scorebar{ display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+      .q-card{ margin-top:14px; padding:18px 16px; }
+      .q-card .q-text{ font-size:1.22rem; font-weight:700; line-height:1.5; font-family:"LXGW WenKai TC",serif; }
+      .q-sub{ color:var(--ink-soft); font-size:.9rem; margin-top:4px; }
+      .spec-grid{ display:grid; gap:12px; margin-top:14px; grid-template-columns:1fr; }
+      @media (min-width:620px){ .spec-grid{ grid-template-columns:repeat(3,1fr); } }
+      .spec{ padding:10px; text-align:center; width:100%; transition:transform .15s cubic-bezier(.2,.9,.3,1.4), box-shadow .15s; }
+      .spec .pic{ border:2px solid var(--line); border-radius:8px 3px 9px 3px; background:linear-gradient(180deg,#fdf6e0,#f1e0b2); overflow:hidden; }
+      @media (prefers-color-scheme: dark){ .spec .pic{ background:linear-gradient(180deg,#4a3a22,#382c17); } }
+      .spec .pic svg{ display:block; width:100%; height:auto; }
+      .spec .tag{ margin-top:8px; font-weight:900; font-size:1rem; }
+      .spec:not(:disabled):active{ transform:scale(.97); }
+      .spec.right{ outline:4px solid var(--good); outline-offset:2px; }
+      .spec.wrong{ outline:4px solid var(--bad); outline-offset:2px; animation:shakeX .38s ease-in-out; }
+      .spec.dim{ opacity:.55; }
+      .opt-grid{ display:grid; gap:10px; margin-top:14px; grid-template-columns:1fr; }
+      @media (min-width:620px){ .opt-grid{ grid-template-columns:1fr 1fr; } }
+      .opt{ padding:14px 16px; text-align:left; width:100%; font-size:1.05rem; font-weight:700; display:flex; align-items:center; gap:10px; }
+      .opt .k{ flex:none; width:30px; height:30px; border:2px solid var(--line); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:900; background:var(--card2); font-size:.9rem; }
+      .opt.right{ outline:4px solid var(--good); outline-offset:1px; }
+      .opt.wrong{ outline:4px solid var(--bad); outline-offset:1px; animation:shakeX .38s ease-in-out; }
+      .opt.dim{ opacity:.55; }
+      .feedback{ margin-top:14px; padding:14px 16px; display:none; }
+      .feedback.on{ display:block; animation:popIn .35s cubic-bezier(.2,.9,.3,1.5) both; }
+      .feedback h3{ font-size:1.15rem; margin-bottom:5px; }
+      .feedback p{ margin:0; line-height:1.65; font-size:.96rem; }
+      .feedback .row{ display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; }
+      .photo-frame{ margin:14px auto 0; max-width:430px; padding:12px 12px 40px; transform:rotate(-1.6deg); }
+      .photo-frame .pic{ border:2px solid var(--line); overflow:hidden; background:#f7ead0; }
+      .photo-frame .pic svg{ display:block; width:100%; height:auto; }
+      .photo-frame .cap{ text-align:center; font-family:"LXGW WenKai TC",serif; font-size:1.05rem; margin-top:10px; color:var(--ink-soft); }
+      .big-price{ font-size:2rem; font-weight:900; font-family:"LXGW WenKai TC",serif; }
+      .result-card{ margin-top:14px; padding:22px 18px; text-align:center; }
+      .result-card .big{ font-size:2rem; font-weight:700; font-family:"LXGW WenKai TC",serif; }
+      .progress{ height:16px; border:2px solid var(--line); border-radius:999px; background:var(--card2); overflow:hidden; margin-top:10px; }
+      .progress i{ display:block; height:100%; background:repeating-linear-gradient(45deg,var(--leaf) 0 12px,var(--green) 12px 24px); width:0%; transition:width .5s cubic-bezier(.2,.9,.3,1); }
+
+      /* ---------- 清單 ---------- */
+      .list-add{ margin-top:14px; padding:14px 16px; }
+      .list-add .row{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+      .list-items{ margin-top:14px; display:grid; gap:10px; }
+      .li-row{ display:flex; align-items:center; gap:10px; padding:10px 12px; text-align:left; }
+      .li-row .nm{ flex:1; font-weight:700; font-size:1.02rem; min-width:0; }
+      .li-row .nm small{ display:block; color:var(--ink-soft); font-weight:500; font-size:.8rem; }
+      .li-row.bought .nm{ text-decoration:line-through; opacity:.55; }
+      .qty{ display:flex; align-items:center; gap:6px; flex:none; }
+      .qty button{ width:38px; height:38px; border-radius:50%; border:2px solid var(--line); background:var(--card2); font-weight:900; font-size:1.05rem; box-shadow:2px 2px 0 var(--shadow); padding:0; }
+      .qty .v{ min-width:52px; text-align:center; font-weight:700; font-size:.92rem; }
+      .del-btn{ flex:none; width:40px; height:40px; border-radius:10px; border:2px solid var(--line); background:var(--card); color:var(--red-d); font-weight:900; box-shadow:2px 2px 0 var(--shadow); }
+      @media (prefers-color-scheme: dark){ .del-btn{ color:var(--red);} }
+      .li-check{ flex:none; width:34px; height:34px; border:2.5px solid var(--line); border-radius:9px 3px 9px 3px; background:var(--card2); display:flex; align-items:center; justify-content:center; font-weight:900; color:transparent; font-size:1.05rem; }
+      .li-row.bought .li-check{ background:var(--green); color:#fff8ea; }
+      .total-bar{ margin-top:14px; padding:14px 16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+      .total-bar .amt{ font-size:1.6rem; font-weight:900; font-family:"LXGW WenKai TC",serif; }
+      .custom-row{ display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
+      .custom-row input{ flex:1 1 170px; border:2px solid var(--line); border-radius:10px 3px 10px 3px; background:var(--field); color:var(--ink); padding:10px 12px; font-size:1rem; font-family:inherit; min-height:44px; }
+      .empty-note{ padding:22px 16px; text-align:center; color:var(--ink-soft); line-height:1.7; }
+
+      /* ---------- 每日挑戰 ---------- */
+      .daily-card{ margin-top:14px; padding:16px 18px; border-color:var(--gold-d); }
+      .daily-card h2{ font-size:1.25rem; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+      .daily-card p{ margin:6px 0 0; line-height:1.65; }
+      .daily-card .row{ display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; align-items:center; }
+      .daily-done{ font-weight:900; color:var(--green-d); }
+      @media (prefers-color-scheme: dark){ .daily-done{ color:var(--leaf); } }
+
+      /* ---------- 網上功能：統計／排行榜／報錯 ---------- */
+      .online-card{ margin-top:14px; padding:16px 18px; }
+      .online-card h2{ font-size:1.25rem; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+      .online-card p{ margin:6px 0 0; line-height:1.65; }
+      .online-card .row{ display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; align-items:center; }
+      .board-list{ margin-top:12px; display:flex; flex-direction:column; gap:8px; }
+      .board-row{
+        display:flex; align-items:center; gap:10px; padding:9px 12px;
+        border:2px solid var(--line); border-radius:10px 4px 10px 4px; background:var(--card);
+        box-shadow:2px 2px 0 var(--shadow-soft);
+      }
+      .board-row .rk{ font-weight:900; font-family:"LXGW WenKai TC",serif; font-size:1.05rem; min-width:2.2em; text-align:center; }
+      .board-row .nm{ flex:1; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      .board-row .dt{ font-size:.78rem; color:var(--ink-soft); }
+      .board-row .sc{ font-weight:900; font-size:1.05rem; }
+      .board-row.me{ background:var(--gold); color:#3d2b1a; border-color:var(--line); box-shadow:3px 3px 0 var(--shadow); }
+      .board-row.me .dt{ color:#6d5638; }
+      .board-row.top1 .rk{ color:var(--red-d); }
+      .modal-wrap{ position:fixed; inset:0; z-index:70; display:none; }
+      .modal-wrap.on{ display:block; }
+      .modal-bg{ position:absolute; inset:0; background:rgba(46,30,12,.5); animation:fadeIn .25s both; }
+      .modal-card{
+        position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+        width:min(480px, calc(100vw - 28px)); max-height:86vh; overflow-y:auto;
+        padding:20px 18px; animation:modalIn .35s cubic-bezier(.2,.9,.3,1.4) both;
+      }
+      @keyframes modalIn{ from{ transform:translate(-50%,-44%) scale(.94); opacity:0; } to{ transform:translate(-50%,-50%) scale(1); opacity:1; } }
+      .modal-card h2{ font-size:1.3rem; }
+      .modal-card label{ display:block; font-weight:700; margin-top:14px; font-size:.92rem; }
+      .modal-card select, .modal-card input[type="text"], .modal-card textarea{
+        width:100%; margin-top:6px; border:2px solid var(--line); border-radius:10px 3px 10px 3px;
+        background:var(--field); color:var(--ink); padding:10px 12px; font-size:1rem; font-family:inherit; min-height:44px;
+      }
+      .modal-card textarea{ min-height:76px; resize:vertical; }
+      .modal-card .row{ display:flex; gap:10px; margin-top:18px; flex-wrap:wrap; }
+      .name-line{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px; }
+
+      /* ---------- 煮法建議 ---------- */
+      .cook-box{ margin-top:14px; padding:12px 14px; border:2px solid var(--teal); border-radius:12px 4px 12px 4px; background:var(--card); }
+      .cook-box h3{ color:var(--teal); font-size:1.05rem; margin-bottom:6px; }
+      .cook-box p{ margin:0 0 6px; line-height:1.65; font-size:.94rem; }
+      .cook-box p:last-child{ margin-bottom:0; }
+
+      /* ---------- 成就收藏 ---------- */
+      .collect-bar{ margin-top:14px; padding:14px 16px; }
+      .collect-bar .big-num{ font-size:1.7rem; font-weight:900; font-family:"LXGW WenKai TC",serif; }
+      .badge-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:14px; }
+      @media (min-width:680px){ .badge-grid{ grid-template-columns:repeat(3,1fr); } }
+      @media (min-width:980px){ .badge-grid{ grid-template-columns:repeat(4,1fr); } }
+      .badge-card{ padding:14px 12px; text-align:center; }
+      .badge-card .medal{ font-size:2rem; line-height:1.2; filter:grayscale(1); opacity:.35; }
+      .badge-card.got .medal{ filter:none; opacity:1; }
+      .badge-card h3{ font-size:1.02rem; margin-top:6px; }
+      .badge-card p{ margin:4px 0 0; font-size:.8rem; color:var(--ink-soft); line-height:1.5; }
+      .badge-card:not(.got){ opacity:.75; }
+      .badge-card.got{ background:linear-gradient(180deg, var(--card), var(--card2)); }
+      .collect-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px; }
+      @media (min-width:680px){ .collect-grid{ grid-template-columns:repeat(4,1fr); } }
+      @media (min-width:980px){ .collect-grid{ grid-template-columns:repeat(6,1fr); } }
+      .collect-cell{ padding:8px 6px; text-align:center; width:100%; }
+      .collect-cell .pic{ border:2px solid var(--line); border-radius:8px 3px 9px 3px; background:linear-gradient(180deg,#fdf6e0,#f3e3ba); overflow:hidden; display:block; }
+      @media (prefers-color-scheme: dark){ .collect-cell .pic{ background:linear-gradient(180deg,#4a3a22,#3a2d18); } }
+      .collect-cell .pic svg{ display:block; width:100%; height:auto; }
+      .collect-cell.locked .pic svg{ filter:grayscale(1); opacity:.32; }
+      .collect-cell .nm{ font-weight:700; font-size:.88rem; margin-top:5px; display:block; }
+      .collect-cell.locked .nm{ color:var(--ink-soft); }
+      .got-tag{ font-size:.7rem; font-weight:900; border:2px solid var(--line); border-radius:999px; padding:1px 7px; background:var(--leaf); color:#fff8ea; }
+
+      /* ---------- 底部導覽 ---------- */
+      .tabbar{
+        position:fixed; left:0; right:0; bottom:0; z-index:50;
+        background:var(--card); border-top:2.5px solid var(--line);
+        box-shadow:0 -4px 0 var(--shadow);
+        padding-bottom:env(safe-area-inset-bottom);
+      }
+      .tabbar .in{ max-width:1060px; margin:0 auto; display:grid; grid-template-columns:repeat(5,1fr); }
+      .tab{ background:none; border:none; padding:8px 4px 7px; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:.8rem; font-weight:700; color:var(--ink-soft); min-height:58px; position:relative; }
+      .tab svg{ width:26px; height:26px; }
+      .tab.on{ color:var(--ink); }
+      .tab.on::before{ content:""; position:absolute; top:-2.5px; left:22%; right:22%; height:5px; background:var(--red); border:2px solid var(--line); border-top:none; border-radius:0 0 6px 6px; }
+      .tab .bdg{ position:absolute; top:4px; right:calc(50% - 24px); background:var(--red); color:#fff; border:2px solid var(--line); border-radius:999px; min-width:22px; height:22px; font-size:.72rem; font-weight:900; display:none; align-items:center; justify-content:center; padding:0 5px; }
+      .tab .bdg.on{ display:flex; }
+
+      #toast{
+        position:fixed; left:50%; bottom:calc(var(--nav-h) + 22px); transform:translate(-50%,20px);
+        background:var(--ink); color:var(--bg); font-weight:700; padding:11px 20px; border-radius:999px;
+        border:2px solid var(--line); box-shadow:3px 3px 0 var(--shadow); z-index:80; opacity:0; pointer-events:none;
+        transition:opacity .25s, transform .25s cubic-bezier(.2,.9,.3,1.3); max-width:88vw; text-align:center;
+      }
+      #toast.on{ opacity:1; transform:translate(-50%,0); }
+      @media (prefers-color-scheme: dark){ #toast{ background:var(--gold); color:#3d2b1a; } }
+      #confetti{ position:fixed; inset:0; pointer-events:none; z-index:90; }
+      .sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <!-- ===== 主頁 ===== -->
+      <section class="view" id="view-home">
+        <div class="paper hero">
+          <div class="hero-stage" id="heroStage">
+            <canvas id="gl" aria-label="紙藝街市場景"></canvas>
+            <div class="hero-fallback" aria-hidden="true">🥬🐟🍅</div>
+            <div class="hero-title">
+              <h1>街市揀餸王</h1>
+              <p>學識睇、聞、摸，唔使再俾人搵笨。</p>
+            </div>
+            <div class="hero-badge stamp hand">全部免費</div>
+            <div class="hero-hint">拖下個場景睇下 · 撳檔口有驚喜</div>
+          </div>
+          <div class="stat-row">
+            <div class="paper flat stat rise" style="--i:0">
+              <div><div class="num" id="statScore">0</div><div class="lbl">王者分數</div></div>
+            </div>
+            <div class="paper flat stat rise" style="--i:1">
+              <div><div class="num rank-name" id="statRank">街市新手</div><div class="lbl">你嘅稱號</div></div>
+            </div>
+            <div class="paper flat stat rise" style="--i:2">
+              <div><div class="num" id="statStreak">0</div><div class="lbl">最佳連對紀錄</div></div>
+            </div>
+            <div class="paper flat stat rise" style="--i:3">
+              <div><div class="num" id="statCollect">0/36</div><div class="lbl">圖鑑收集</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="paper ticker rise" style="--i:2">
+          <h2 class="hand">📅 今期當造（<span id="nowMonth"></span>月）</h2>
+          <div class="row" id="seasonRow"></div>
+          <p class="small muted" style="margin:8px 0 0">當造嘅餸通常又平又靚，撳入去睇點揀。</p>
+        </div>
+
+        <div class="paper daily-card rise" style="--i:3">
+          <h2 class="hand">🗓️ 每日挑戰 <span class="chip" id="dailyDateChip"></span></h2>
+          <div id="dailyCardBody"></div>
+        </div>
+
+        <div class="paper online-card rise" style="--i:4">
+          <h2 class="hand">🌐 全港玩家</h2>
+          <p id="statsLine" class="muted">玩法統計載入中…</p>
+          <div class="name-line">
+            <span class="small muted" style="font-weight:700">排行榜名字：</span>
+            <span class="chip" id="playerNameChip">未設定</span>
+            <button type="button" class="btn sm ghost" id="setNameBtn">改名</button>
+          </div>
+          <div class="row">
+            <button type="button" class="btn gold" id="openBoardBtn">🏆 睇全球排行榜</button>
+            <span class="small muted">完成每日挑戰，分數會自動上榜。</span>
+          </div>
+        </div>
+
+        <h2 class="sec-title" style="margin-top:22px"><span class="bar"></span>玩咩好？</h2>
+        <div class="mode-grid" id="modeGrid"></div>
+
+        <div class="paper tip-card tape rise" style="--i:3">
+          <h2 class="hand">💡 今日揀餸貼士</h2>
+          <p id="dailyTip"></p>
+        </div>
+      </section>
+
+      <!-- ===== 圖鑑 ===== -->
+      <section class="view" id="view-guide">
+        <h2 class="sec-title" style="margin-top:18px"><span class="bar"></span>食材圖鑑</h2>
+        <p class="muted" style="margin:8px 0 0;line-height:1.6">36 樣街市常客——蔬菜、海鮮、肉類、菇類、乾貨齊晒，逐樣教你點睇、點聞、點摸，認埋當造月份、參考價錢同煮法配搭。睇過嘅食材會自動入收藏。</p>
+        <div class="paper flat collect-bar">
+          <span class="big-num" id="collectCount">0 / 36</span>
+          <span class="muted" style="font-weight:700;margin-left:8px">已收藏食材</span>
+          <div class="progress" style="margin-top:8px"><i id="collectProg"></i></div>
+        </div>
+        <div class="toolbar" id="catBar"></div>
+        <div class="food-grid" id="foodGrid"></div>
+      </section>
+
+      <!-- ===== 遊戲中心 ===== -->
+      <section class="view" id="view-games">
+        <h2 class="sec-title" style="margin-top:18px"><span class="bar"></span>揀餸擂台</h2>
+        <p class="muted" style="margin:8px 0 0;line-height:1.6">四種玩法練眼力：揀最新鮮、認當造、估價錢、認餸名。答啱儲分，升呢做揀餸王。</p>
+        <div class="paper daily-card">
+          <h2 class="hand">🗓️ 今日挑戰</h2>
+          <div id="dailyHubBody"></div>
+        </div>
+        <div class="paper online-card">
+          <h2 class="hand">🏆 全球排行榜</h2>
+          <p class="muted">每日挑戰分數會自動上榜，同全港玩家比下邊個眼力最勁。</p>
+          <div class="row">
+            <button type="button" class="btn gold" id="openBoardBtn2">睇排行榜 →</button>
+          </div>
+        </div>
+        <div class="mode-grid" id="gameHubGrid" style="grid-template-columns:1fr 1fr"></div>
+        <div class="paper tip-card" style="margin-top:16px">
+          <h2 class="hand">🏆 稱號之路</h2>
+          <p id="rankLadder" style="line-height:1.9"></p>
+        </div>
+      </section>
+
+      <!-- ===== 個別遊戲 ===== -->
+      <section class="view" id="view-game">
+        <div class="game-head">
+          <button class="btn back-btn" id="gameBack" type="button">← 返去</button>
+          <h2 class="hand" id="gameTitle">遊戲</h2>
+          <button class="btn sm ghost" id="soundBtn" type="button" aria-label="開關音效">🔊 音效</button>
+          <button class="btn sm ghost" id="gameReportBtn" type="button">⚑ 報錯</button>
+        </div>
+        <div class="scorebar" id="gameScorebar"></div>
+        <div class="progress" aria-hidden="true"><i id="gameProg"></i></div>
+        <div id="gameBody"></div>
+      </section>
+
+      <!-- ===== 成就收藏 ===== -->
+      <section class="view" id="view-achieve">
+        <h2 class="sec-title" style="margin-top:18px"><span class="bar"></span>成就收藏</h2>
+        <p class="muted" style="margin:8px 0 0;line-height:1.6">去圖鑑睇食材就會入收藏；儲齊唔同類別、玩遊戲同完成每日挑戰都可以拎徽章。</p>
+        <div class="paper flat collect-bar">
+          <span class="big-num" id="achCollectCount">0 / 36</span>
+          <span class="muted" style="font-weight:700;margin-left:8px">圖鑑收集進度</span>
+          <span class="chip" id="achBadgeCount" style="margin-left:10px">徽章 0 / 12</span>
+          <div class="progress" style="margin-top:8px"><i id="achCollectProg"></i></div>
+        </div>
+        <h2 class="sec-title" style="margin-top:22px;font-size:1.25rem"><span class="bar"></span>徽章</h2>
+        <div class="badge-grid" id="badgeGrid"></div>
+        <h2 class="sec-title" style="margin-top:22px;font-size:1.25rem"><span class="bar"></span>我的圖鑑收藏</h2>
+        <div class="collect-grid" id="collectGrid"></div>
+      </section>
+
+      <!-- ===== 全球排行榜 ===== -->
+      <section class="view" id="view-board">
+        <div class="game-head">
+          <button class="btn back-btn" id="boardBack" type="button">← 返去</button>
+          <h2 class="hand">🏆 全球排行榜</h2>
+          <button class="btn sm ghost" id="boardRefresh" type="button">↻ 更新</button>
+        </div>
+        <p class="muted" style="margin:8px 0 0;line-height:1.6">每日挑戰最高分嘅全港玩家頭 50 名。完成今日挑戰，你嘅分數會自動上榜。</p>
+        <div class="name-line">
+          <span class="small muted" style="font-weight:700">你嘅排行榜名字：</span>
+          <span class="chip" id="playerNameChip2">未設定</span>
+          <button type="button" class="btn sm ghost" id="setNameBtn2">改名</button>
+        </div>
+        <div id="boardBody" style="margin-top:6px"></div>
+      </section>
+
+      <!-- ===== 買餸清單 ===== -->
+      <section class="view" id="view-list">
+        <h2 class="sec-title" style="margin-top:18px"><span class="bar"></span>買餸清單</h2>
+        <p class="muted" style="margin:8px 0 0;line-height:1.6">出門前寫好，去到街市照住買，唔怕漏又唔怕買多。價錢用圖鑑參考價估算。</p>
+        <div class="paper list-add">
+          <strong class="hand" style="font-size:1.1rem">快手加餸</strong>
+          <div class="row" id="quickAdd"></div>
+          <div class="custom-row">
+            <input id="customName" type="text" placeholder="自己加：例如 薑、蔥、蒜頭…" maxlength="20" aria-label="自訂餸名" />
+            <button class="btn primary" id="customAdd" type="button">＋ 加入</button>
+          </div>
+        </div>
+        <div class="list-items" id="listItems"></div>
+        <div class="paper total-bar" id="totalBar">
+          <span class="muted" style="font-weight:700">預算大約</span>
+          <span class="amt" id="listTotal">$0</span>
+          <span style="flex:1"></span>
+          <button class="btn sm" id="copyList" type="button">📋 複製清單</button>
+          <button class="btn sm ghost" id="clearList" type="button">清晒佢</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== 詳情彈窗 ===== -->
+    <div class="sheet-wrap" id="sheetWrap" role="dialog" aria-modal="true">
+      <div class="sheet-bg" id="sheetBg"></div>
+      <div class="paper sheet" id="sheetBody"></div>
+    </div>
+
+    <!-- ===== 改名彈窗 ===== -->
+    <div class="modal-wrap" id="nameModal" role="dialog" aria-modal="true" aria-labelledby="nameModalTitle">
+      <div class="modal-bg" data-close-name></div>
+      <div class="paper modal-card">
+        <h2 class="hand" id="nameModalTitle">✏️ 你叫咩名？</h2>
+        <p class="muted" style="margin:8px 0 0;line-height:1.65">第一次上排行榜要留個名，全港玩家都會見到。之後隨時可以改。</p>
+        <label for="nameInput">排行榜名字</label>
+        <input id="nameInput" type="text" maxlength="16" placeholder="例如：菜心小王子" autocomplete="off" />
+        <div class="row">
+          <button type="button" class="btn primary" id="nameSave">記住呢個名</button>
+          <button type="button" class="btn ghost" data-close-name>遲啲先</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 報錯彈窗 ===== -->
+    <div class="modal-wrap" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+      <div class="modal-bg" data-close-report></div>
+      <div class="paper modal-card">
+        <h2 class="hand" id="reportModalTitle">⚑ 資料報錯</h2>
+        <p class="muted" style="margin:8px 0 0;line-height:1.65">見到價錢、當造季節或者煮法有錯？話俾我哋知，會傳去伺服器跟進。</p>
+        <label for="reportFood">邊樣食材？</label>
+        <select id="reportFood"></select>
+        <label for="reportType">錯咩類型？</label>
+        <select id="reportType">
+          <option value="錯價錢">錯價錢</option>
+          <option value="錯季節">錯季節</option>
+          <option value="錯煮法">錯煮法</option>
+          <option value="其他">其他</option>
+        </select>
+        <label for="reportNote">補充說明（可留空）</label>
+        <textarea id="reportNote" maxlength="300" placeholder="例如：今日街市賣緊 $28 一斤，唔係 $48…"></textarea>
+        <div class="row">
+          <button type="button" class="btn primary" id="reportSend">傳送報錯</button>
+          <button type="button" class="btn ghost" data-close-report>取消</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 底部導覽 ===== -->
+    <nav class="tabbar" aria-label="主要導覽">
+      <div class="in">
+        <button class="tab on" data-nav="home" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5.5 10v9h13v-9"/><path d="M10 19v-5h4v5"/></svg>
+          主頁
+        </button>
+        <button class="tab" data-nav="guide" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 18V5.5"/><path d="M8 7.5h8M8 11h5"/></svg>
+          圖鑑
+        </button>
+        <button class="tab" data-nav="games" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.6" cy="8.6" r="1.3" fill="currentColor"/><circle cx="15.4" cy="15.4" r="1.3" fill="currentColor"/><circle cx="15.4" cy="8.6" r="1.3" fill="currentColor"/><circle cx="8.6" cy="15.4" r="1.3" fill="currentColor"/></svg>
+          擂台
+        </button>
+        <button class="tab" data-nav="achieve" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="M8.8 13.5 7 21l5-2.6L17 21l-1.8-7.5"/><path d="M12 6.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-1-1.8 1 .35-2L9.1 8.6l2-.3z" fill="currentColor" stroke="none"/></svg>
+          成就
+        </button>
+        <button class="tab" data-nav="list" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.3 11a2 2 0 0 1-2 1.8H8.3a2 2 0 0 1-2-1.8z"/><path d="M8.5 8 12 3.5 15.5 8"/><path d="M9.5 13.5c1.8 1.2 3.2 1.2 5 0"/></svg>
+          清單
+          <span class="bdg" id="listBdg">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <div id="toast" role="status"></div>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/CopyShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/HorizontalTiltShiftShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/VerticalTiltShiftShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three.quarks@0.10.5/dist/three.quarks.min.js"></script>
+    <script>
+    "use strict";
+    /* ============================================================
+       街市揀餸王 — 資料層
+       season: 當造月份(1-12)；price: 每單位參考價範圍 [低, 高]
+       ============================================================ */
+    var FOODS = [
+      { id:"choi-sum", name:"菜心", cat:"蔬菜", unit:"斤", price:[10,18], type:"leafy", hue:["#5d9c3f","#7cb657","#a5cc7a"], stem:"#dcebb8",
+        season:[10,11,12,1,2], seasonNote:"秋冬最甜，霜後更加清甜冇渣。",
+        look:"葉色鮮綠有光澤，花蕾細細粒、未開花或者啱啱開一兩朵小黃花；莖部切口濕潤青白。",
+        smell:"清新嘅草青味，湊近聞有少少甜香，唔應該有酸味。",
+        touch:"成棵挺身，手指輕輕摺莖部會「啪」一聲脆斷、多汁；葉面爽身唔黐手。",
+        bad:["葉片發黃、花開到成串", "莖部切口變黑或者空心", "葉面有黏液、摸落黐𣲷𣲷"],
+        keep:"用廚房紙包住放入雪櫃菜格，2–3 日內食晒，唔好洗濕先收。" },
+      { id:"tong-choi", name:"通菜", cat:"蔬菜", unit:"斤", price:[9,16], type:"leafy", hue:["#4c9440","#68ad4e","#93c46e"], stem:"#cfe6a8",
+        season:[5,6,7,8,9], seasonNote:"夏天當造，又平又嫩，炒蒜蓉一流。",
+        look:"葉片翠綠完整、冇黃邊黑斑；莖青白色、粗幼適中，太粗多數老。",
+        smell:"清爽水氣味，冇泥腥同餿味。",
+        touch:"莖一摺就斷、斷口多汁；葉挺身唔謝，揀啲成棵硬淨嘅。",
+        bad:["葉邊焦黑或者有黃斑", "莖部軟身、摺落唔斷只係彎", "菜心位發黑出水"],
+        keep:"通菜唔襟擺，買返去即晚煮；要收就乾身包紙入雪櫃，最多 1–2 日。" },
+      { id:"gai-lan", name:"芥蘭", cat:"蔬菜", unit:"斤", price:[12,22], type:"leafy", hue:["#3f7d3a","#578f45","#86b364"], stem:"#b9d69a",
+        season:[11,12,1,2,3], seasonNote:"秋冬芥蘭最爽甜，莖粗葉厚。",
+        look:"葉色深綠、表面有層薄薄白粉霜（係新鮮標誌，唔係污糟）；莖粗壯、花蕾未開。",
+        smell:"淡淡芥香，冇酸餿味。",
+        touch:"莖部實淨沉手，輕摺脆斷；葉厚身有彈性。",
+        bad:["白粉霜唔見晒、葉色暗啞", "莖部中空、切口啡黑", "花開晒、葉邊枯黃"],
+        keep:"乾身入雪櫃可放 3–4 日；烚之前先洗，唔好浸太耐。" },
+      { id:"lettuce", name:"生菜", cat:"蔬菜", unit:"斤", price:[10,18], type:"lettuce", hue:["#7cb657","#9ccb74","#c2e09b"], stem:"#e6f0c4",
+        season:[1,2,3,4,10,11,12], seasonNote:"秋冬最爽脆，夏天易苦易謝。",
+        look:"葉色青綠鮮亮、菜膽結實飽滿；切口奶白色、冇啡邊。",
+        smell:"清新菜味，冇酸味同霉味。",
+        touch:"成個輕按有彈性，葉片一撕脆卜卜；謝咗嘅會軟身出水。",
+        bad:["切口變啡、有黏液", "外葉發黃或者有黑斑", "成棵軟身、冇彈性"],
+        keep:"成個用紙包好入雪櫃，可放 4–5 日；食之前先逐片洗。" },
+      { id:"bok-choy", name:"白菜仔", cat:"蔬菜", unit:"斤", price:[9,15], type:"bokchoy", hue:["#69ac4e","#8cc168","#eef3cf"], stem:"#f2f5da",
+        season:[10,11,12,1,2], seasonNote:"秋冬白菜仔清甜冇渣，滾湯一流。",
+        look:"葉青綠、菜梗潔白飽滿；成棵完整冇爛葉，底部切口新鮮。",
+        smell:"清甜菜香，冇酸餿。",
+        touch:"菜梗實淨，輕輕搣開有水份；葉唔黐手。",
+        bad:["菜梗有黑點或者透明爛位", "葉片大面積發黃", "底部切口發黑出水"],
+        keep:"入雪櫃 3 日內食；煮之前先切開洗，唔好預先浸水。" },
+      { id:"tomato", name:"番茄", cat:"蔬菜", unit:"斤", price:[10,18], type:"tomato", hue:["#d94f30","#e86a45","#f08a63"], stem:"#5d8a3c",
+        season:[11,12,1,2,3,4], seasonNote:"冬春番茄味濃，夏天多數淡口。",
+        look:"色澤均勻紅潤有光澤，蒂部保持青綠新鮮；揀圓潤冇凹痕嘅。",
+        smell:"蒂部有濃郁番茄香，聞落酸甜。",
+        touch:"實淨得嚟有少少彈性；太硬係未熟（淡而酸），太腍就過熟易爛。",
+        bad:["表皮有黑斑、霉點", "蒂部乾枯發黑", "按落去有位凹陷出水"],
+        keep:"未熟透放室溫追熟；熟透入雪櫃，煮之前回溫味道更好。" },
+      { id:"bitter", name:"苦瓜", cat:"蔬菜", unit:"斤", price:[11,19], type:"bitter", hue:["#6fa845","#87bc57","#a9cf7f"], stem:"#cfe3a6",
+        season:[5,6,7,8,9], seasonNote:"夏天消暑當造，瘤粒越飽滿越靚。",
+        look:"瓜身青綠有光澤，表面瘤粒大粒飽滿、排列整齊；瓜形直、冇傷痕。",
+        smell:"淡淡瓜青味，冇酸味。",
+        touch:"成條硬實沉手；變黃或者變軟即係過熟，苦味會散、肉質變腍。",
+        bad:["瓜身發黃、瘤粒塌陷", "有軟爛位或者蟲孔", "切開籽變紅、肉質水汪汪"],
+        keep:"包紙入雪櫃可放 4–5 日；怕苦可揀瘤粒大而疏嘅品種。" },
+      { id:"winter-melon", name:"冬瓜", cat:"蔬菜", unit:"斤", price:[6,12], type:"melon", hue:["#7d9b6a","#97b183","#c9d6b4"], stem:"#e8eedd",
+        season:[6,7,8,9,10], seasonNote:"夏天煲冬瓜湯消暑，成個買最抵。",
+        look:"瓜皮有層白色粉霜（新鮮標誌）、瓜身完整冇凹傷；切件買就睇肉色雪白、籽細。",
+        smell:"清淡瓜味，冇酸餿味。",
+        touch:"成個沉手硬實，手指敲落去聲響實淨；肉厚嘅先好買。",
+        bad:["粉霜唔見晒、皮色暗啞", "有軟爛或者發霉位", "切件肉色變黃、出水"],
+        keep:"成個放陰涼處可成個星期；切開咗包保鮮紙入雪櫃，2 日內煮。" },
+      { id:"broccoli", name:"西蘭花", cat:"蔬菜", unit:"個", price:[9,16], type:"broccoli", hue:["#3f7d3a","#558f45","#79a95c"], stem:"#b9d69a",
+        season:[10,11,12,1,2,3], seasonNote:"秋冬花蕾最緊密，甜而且爽。",
+        look:"花蕾細粒緊密、色澤深綠均勻；莖部切口青綠濕潤。",
+        smell:"清新菜味，冇硫磺臭味（有臭味即係開始變壞）。",
+        touch:"成個硬實，花蕾唔鬆散；用指甲輕刮莖部，嫩嘅易入。",
+        bad:["花蕾開黃花、變鬆散", "莖切口啡黑、中空", "有黑斑或者霉點"],
+        keep:"唔好洗，乾身入雪櫃 4–5 日；煮前浸鹽水 10 分鐘趕蟲仔。" },
+      { id:"sea-bass", name:"鱸魚", cat:"海鮮", unit:"斤", price:[55,85], type:"fish", hue:["#8fa8b5","#b9ccd4","#e8f0f2"], stem:"#5f7d8c",
+        season:[9,10,11,12,1], seasonNote:"秋冬最肥美，肉質嫩滑少骨。",
+        look:"眼睛清亮凸出、唔好揀眼白濛濛嗰啲；魚鰓鮮紅色、魚鱗有光澤貼身、魚身完整。",
+        smell:"淡淡海水鮮味；有阿摩尼亞味或者腥臭味即刻放低。",
+        touch:"手指按魚身，肉質結實即刻彈返；魚身有天然滑潺但唔係黐𣲷𣲷。",
+        bad:["眼睛混濁凹陷", "魚鰓變啡灰色", "按落去凹咗唔彈返、有異味"],
+        keep:"返去即刻清走內臟（或叫魚檔代勞），抹乾入雪櫃，即日煮最好。" },
+      { id:"prawn", name:"海蝦", cat:"海鮮", unit:"斤", price:[90,160], type:"shrimp", hue:["#d97b4f","#e89a6d","#f5c39a"], stem:"#b85a35",
+        season:[9,10,11], seasonNote:"秋天蝦肉最爽彈，膏又多。",
+        look:"蝦殼青灰有光澤、蝦身完整彎曲；蝦頭緊貼蝦身、唔好揀頭身分離嗰啲。",
+        smell:"海水鮮甜味；聞到臭味或者化學味就唔好買。",
+        touch:"殼身硬淨、蝦肉實淨有彈性；活蝦識彈跳當然最正。",
+        bad:["蝦頭變黑、蝦身變紅（死咗耐）", "殼肉分離、摸落腍啤啤", "蝦腳甩到七七八八"],
+        keep:"返去用冰鎮住，即日食；要留就洗淨瀝乾急凍，唔好雪太耐。" },
+      { id:"crab", name:"肉蟹", cat:"海鮮", unit:"斤", price:[140,240], type:"crab", hue:["#7a7a4a","#94945e","#c2c28e"], stem:"#5c5c38",
+        season:[8,9,10,11,12], seasonNote:"秋冬蟹肉結實，蟹公膏香蟹乸黃多。",
+        look:"蟹蓋青綠有光澤、蟹腳齊全有力；睇蟹肚：尖臍係公、圓臍係乸，肚位結實潔白。",
+        smell:"海水味為主，冇臭水溝味。",
+        touch:"拎上手沉墜墜；手指按蟹蓋要硬實，按蟹腳關節結實唔空心——沉手先多肉。",
+        bad:["蟹蓋按落去軟身", "蟹腳甩剩冇幾隻、冇反應（死蟹）", "蟹身輕飄飄、聞落有臭味"],
+        keep:"返去用濕布蓋住放雪櫃下格，即日蒸；死蟹千祈唔好食。" },
+      { id:"clam", name:"花甲", cat:"海鮮", unit:"斤", price:[28,48], type:"clam", hue:["#9a8a76","#b3a28a","#d6c8ae"], stem:"#77664e",
+        season:[3,4,5,6,7,8], seasonNote:"春夏最肥，肉厚冇沙先正。",
+        look:"殼身完整冇破裂、大細均勻；浸喺水入面識微微開殼伸脷仔嗰啲先係活嘅。",
+        smell:"清新海水味；有一粒臭成兜都臭，聞到臭味要逐粒揀走。",
+        touch:"拎上手沉手；輕輕敲殼，活嘅會即刻合埋，死嘅會開口唔合。",
+        bad:["殼口大開、敲都唔合（死咗）", "殼有裂紋", "聞落有臭味"],
+        keep:"返去用鹽水浸 1–2 個鐘吐沙，唔好浸過夜；即日煮。" },
+      { id:"pork", name:"梅頭肉", cat:"肉類", unit:"斤", price:[48,68], type:"pork", hue:["#d98a94","#e5a7ae","#f3ccd0"], stem:"#f7e8e2",
+        season:[1,2,3,4,5,6,7,8,9,10,11,12], seasonNote:"全年都有，揀雪花紋靚嘅點煮都腍。",
+        look:"肉色粉紅鮮潤有光澤，脂肪潔白、分佈好似雪花咁穿插；表面微微濕潤。",
+        smell:"淡淡鮮肉味；有酸味、餿味即係唔新鮮。",
+        touch:"手指按落去有彈性、即刻回彈，表面爽身唔黐手。",
+        bad:["肉色變灰暗或者發綠", "表面黐𣲷𣲷、有黏液", "按落去唔彈返、有異味"],
+        keep:"買返去分件包好，雪櫃 1–2 日，急凍可放一個月；唔好反覆解凍。" },
+      { id:"beef", name:"牛肉", cat:"肉類", unit:"斤", price:[80,130], type:"beef", hue:["#a03a3a","#bc5252","#d98a8a"], stem:"#f3e0d8",
+        season:[1,2,3,4,5,6,7,8,9,10,11,12], seasonNote:"全年供應，睇部位：牛𦟌爽、牛柳腍、肥牛打邊爐。",
+        look:"肉色深紅有光澤，脂肪呈奶白色；紋理分明，表面乾爽微濕。",
+        smell:"淡淡牛肉香；酸餿味即係變壞。",
+        touch:"結實有彈性，按壓後好快回復；唔好揀出水嚴重嗰啲。",
+        bad:["色澤暗啡或者發灰", "表面黏手拉絲", "有酸臭味"],
+        keep:"用廚房紙吸乾水份先入雪櫃；切片炒嘅買返去即晚煮最鮮。" },
+      { id:"chicken", name:"新鮮雞", cat:"肉類", unit:"隻", price:[100,170], type:"chicken", hue:["#e9b95c","#f2cd82","#f9e3ae"], stem:"#c0392b",
+        season:[1,2,3,4,5,6,7,8,9,10,11,12], seasonNote:"全年都有，三黃雞皮爽肉滑。",
+        look:"雞皮淡黃有光澤、毛窿細緻；雞冠鮮紅、眼睛清亮（全雞計），皮冇瘀黑斑。",
+        smell:"淡淡雞味，冇腥臭同酸味。",
+        touch:"雞胸肉結實有彈性，按落彈返；皮爽身唔黐手，雞腳趾甲完整。",
+        bad:["皮色灰暗或者有綠斑", "肉質鬆散、按落唔彈", "有濃烈腥臭味"],
+        keep:"返去抹乾入雪櫃，即日或翌日煮；唔好同熟食放埋一齊。" },
+      { id:"egg", name:"雞蛋", cat:"其他", unit:"隻", price:[2.5,4], type:"egg", hue:["#e8c39a","#f2d7b5","#faf0dd"], stem:"#c9a06c",
+        season:[1,2,3,4,5,6,7,8,9,10,11,12], seasonNote:"全年都有，揀殼粗糙有粉霜感嗰啲。",
+        look:"蛋殼完整冇裂紋，表面有層天然粉霜、望落啞面唔反光；太光滑太舊。",
+        smell:"生蛋冇味；打開有硫磺臭即係壞蛋。",
+        touch:"拎上手沉手；放耳邊輕搖，新鮮蛋幾乎冇聲，搖到有水聲就舊咗。",
+        bad:["殼有裂紋或者黑斑", "搖落去有明顯水聲", "打開蛋黃散開、蛋白稀如水"],
+        keep:"尖頭向下放入雪櫃蛋格，唔好洗殼（會洗走保護層），兩星期內食晒。" },
+      { id:"tofu", name:"板豆腐", cat:"其他", unit:"件", price:[5,8], type:"tofu", hue:["#f3e3c0","#f8edd4","#fdf7e6"], stem:"#d9b878",
+        season:[1,2,3,4,5,6,7,8,9,10,11,12], seasonNote:"全年都有，街市豆腐檔即日做即日賣。",
+        look:"色澤微黃白均勻、表面光滑完整冇爛邊；浸豆腐嘅水清澈冇泡。",
+        smell:"清香豆味；有酸味即係變壞，唔好買。",
+        touch:"輕按有彈性、唔易爛；太腍身或者黐手都唔好。",
+        bad:["表面發黏、拉絲", "聞落酸餿", "浸水混濁起泡"],
+        keep:"返去換清水浸住入雪櫃，每日換水，2 日內食晒。" },
+      { id:"scallop", name:"帶子", cat:"海鮮", unit:"斤", price:[130,220], type:"scallop", hue:["#e8dcc4","#d9c8a4","#f5efe0"], stem:"#c9853e",
+        season:[9,10,11,12,1,2], seasonNote:"秋冬帶子最肥美，肉厚膏香。",
+        look:"帶子殼紋理清晰、色澤自然；帶子肉呈奶白色或者淡橙色，表面有光澤、形狀飽滿成柱形。",
+        smell:"清新海水甜味；有腥臭或者化學味就唔好買。",
+        touch:"肉身結實有彈性，按落去好快回彈；黐手或者出水多就唔新鮮。",
+        bad:["肉色發黃變暗、邊位乾硬", "聞落有濃烈腥臭味", "肉身鬆散、一按就爛"],
+        keep:"返去用廚房紙印乾，放入密實盒入雪櫃，即日煮最好；唔好浸水養住。" },
+      { id:"oyster", name:"生蠔", cat:"海鮮", unit:"隻", price:[18,35], type:"oyster", hue:["#8a8378","#a39a8a","#c9c0ae"], stem:"#e5dcc8",
+        season:[9,10,11,12,1,2,3], seasonNote:"秋冬到初春最肥，記住「有 R 嘅月份」先當造。",
+        look:"蠔殼完整緊閉、拎上手沉重；開出嚟蠔肉飽滿、色澤奶白帶光澤，蠔水清澈。",
+        smell:"清新海水味帶少少甜；有臭味即刻唔好食。",
+        touch:"殼身粗糙結實；開口敲極都唔合埋嘅多數已經死咗。",
+        bad:["殼口打開、敲都唔合", "蠔肉瘦削發灰、蠔水混濁", "聞落有臭水味"],
+        keep:"未開殼用濕布包住入雪櫃，最多 1–2 日；開咗即刻食，唔好留。" },
+      { id:"squid", name:"魷魚", cat:"海鮮", unit:"斤", price:[48,80], type:"squid", hue:["#d9c4c9","#e8d5d9","#f5ecec"], stem:"#a86a72",
+        season:[3,4,5,6,7,8,9], seasonNote:"春夏魷魚最爽嫩，夜市小炒風味必備。",
+        look:"表皮完整有光澤、呈半透明粉白色，斑點清晰；眼睛清亮、觸鬚完整。",
+        smell:"淡淡海水味；有酸味或者阿摩尼亞味即係變壞。",
+        touch:"肉身結實有彈性，表皮唔易甩；摸落黐滑過頭就唔新鮮。",
+        bad:["表皮大面積變紫紅、易甩皮", "肉身軟爛、按落唔彈", "聞落有酸臭味"],
+        keep:"清走內臟同墨囊，抹乾入雪櫃即日煮；急凍可放一星期。" },
+      { id:"grouper", name:"石斑", cat:"海鮮", unit:"斤", price:[110,180], type:"fish", hue:["#7a6a58","#94826c","#c2b198"], stem:"#5c4c3a",
+        season:[1,2,3,4,5,6,7,8,9,10,11,12], seasonNote:"全年都有，清蒸最能食出鮮味。",
+        look:"眼睛清亮凸出、魚鰓鮮紅；魚身斑紋清晰有光澤，魚鱗完整貼身。",
+        smell:"清新海水味，冇腥臭。",
+        touch:"魚肉結實彈手，魚身挺直唔彎曲；游水石斑識游動當然最生猛。",
+        bad:["眼睛混濁、鰓色灰啡", "斑紋暗啞、鱗片大片脫落", "魚身軟身、有異味"],
+        keep:"叫魚檔去鱗去內臟，返去抹乾入雪櫃，即日清蒸最好味。" },
+      { id:"abalone", name:"鮑魚", cat:"海鮮", unit:"隻", price:[25,60], type:"abalone", hue:["#9a7a54","#b08d5e","#d3b98e"], stem:"#e8d9b8",
+        season:[9,10,11,12,1], seasonNote:"秋冬鮑魚肉質最爽彈，節日菜必備。",
+        look:"鮑魚殼色澤自然、鮑肉肥厚呈淡黃色；活鮑魚會郁動、吸實殼身。",
+        smell:"清新海水味，冇臭味。",
+        touch:"肉身結實有彈性，撳落去會收縮反應；冇反應可能已經死咗。",
+        bad:["鮑肉發黑、縮水變瘦", "點撳都冇反應（死鮑）", "聞落有臭味、肉身黐滑"],
+        keep:"用濕布包住入雪櫃，1–2 日內煮；刷洗乾淨先烹調。" },
+      { id:"dried-scallop", name:"瑤柱", cat:"乾貨", unit:"斤", price:[380,680], type:"driedscallop", hue:["#d9a860","#e5bc7c","#f2d9a8"], stem:"#b57e35",
+        season:[1,2,3,4,5,6,7,8,9,10,11,12], seasonNote:"全年乾貨，煲粥煲湯提鮮一流，大細同產地差價好遠。",
+        look:"色澤金黃均勻、粒粒完整飽滿，表面有自然鹽霜；紋理一絲絲分明。",
+        smell:"濃郁海鮮乾香，冇霉味同油膉味。",
+        touch:"乾身硬實、唔黐手；受潮變軟就容易發霉。",
+        bad:["色澤暗黑或者有白霉斑", "聞落有霉味、酸味", "粒身受潮變軟、黐埋一堆"],
+        keep:"入密實罐放陰涼乾爽處，或者入雪櫃；浸發前沖一沖，浸水留返嚟煲湯。" },
+      { id:"dried-shrimp", name:"蝦米", cat:"乾貨", unit:"斤", price:[90,160], type:"shrimp", hue:["#d98a54","#e5a06c","#f2c094"], stem:"#b85a35",
+        season:[1,2,3,4,5,6,7,8,9,10,11,12], seasonNote:"全年都有，炒菜蒸蛋加一把即刻鮮晒。",
+        look:"色澤橙紅自然、蝦身完整乾爽，大細均勻；太鮮紅可能落咗色素。",
+        smell:"蝦乾香濃，冇霉味同臭味。",
+        touch:"乾身脆硬、唔黐手，一捏就碎先夠乾。",
+        bad:["受潮變軟、有霉斑", "色澤異常鮮紅或者發黑", "聞落有油膉味"],
+        keep:"入密實樽放雪櫃可保存幾個月；用之前用暖水浸 10 分鐘。" },
+      { id:"beancurd-stick", name:"腐竹", cat:"乾貨", unit:"斤", price:[38,60], type:"beancurd", hue:["#e5c88a","#eed9a4","#f7ebc8"], stem:"#c9a55e",
+        season:[1,2,3,4,5,6,7,8,9,10,11,12], seasonNote:"全年乾貨，炆餸煲糖水都啱，枝竹同腐皮要分清。",
+        look:"色澤淡黃均勻有光澤，枝條完整、厚薄適中；太白可能漂過。",
+        smell:"清香豆味，冇酸味同油膉味。",
+        touch:"乾身脆卜卜，一摺就斷；受潮會變韌摺唔斷。",
+        bad:["色澤死白或者有黑斑", "摺落去韌到唔斷（受潮）", "聞落有酸餿味"],
+        keep:"放密實袋存陰涼處；煮之前浸水 2–3 個鐘至軟身。" },
+      { id:"vermicelli", name:"粉絲", cat:"乾貨", unit:"包", price:[8,15], type:"vermicelli", hue:["#f0e8d5","#f7f2e2","#fdfaf0"], stem:"#d9cba4",
+        season:[1,2,3,4,5,6,7,8,9,10,11,12], seasonNote:"全年都有，綠豆粉絲最爽滑，睇成分表揀純綠豆做嘅。",
+        look:"色澤潔白微透、條條分明冇碎斷，冇雜質黑點。",
+        smell:"冇異味，淡淡豆粉味；有酸味或者漂白水味就唔好買。",
+        touch:"乾身爽滑、一摺易斷；受潮會黐埋一餅。",
+        bad:["條身黐埋、受潮變軟", "色澤死白刺眼、有化學味", "碎斷多、有雜質"],
+        keep:"放乾爽櫃桶就得；浸軟先煮，唔好浸過夜會爛晒。" },
+      { id:"dried-shiitake", name:"乾冬菇", cat:"乾貨", unit:"斤", price:[180,320], type:"mushroom", hue:["#8a6844","#a37c4c","#c49a64"], stem:"#e5d3ac",
+        season:[1,2,3,4,5,6,7,8,9,10,11,12], seasonNote:"全年乾貨，花菇最靚：菇面爆花紋、肉厚先香。",
+        look:"菇面色澤深褐，花菇有自然裂紋（爆花）；菇身完整、菇腳短，肉厚沉手。",
+        smell:"濃郁菇香，冇霉味同酸味。",
+        touch:"乾身硬實，輕敲有聲；受潮變軟就差咗。",
+        bad:["菇面有霉斑、蟲蛀孔", "受潮變軟、聞落酸", "菇肉薄身輕飄飄"],
+        keep:"入密實罐加包防潮劑；浸發用暖水加少少糖，浸菇水留嚟炆餸。" },
+      { id:"goji", name:"杞子", cat:"乾貨", unit:"斤", price:[70,120], type:"berries", hue:["#c94a2c","#d95f3a","#e87f57"], stem:"#a83a20",
+        season:[1,2,3,4,5,6,7,8,9,10,11,12], seasonNote:"全年都有，煲湯泡茶明目，寧夏出品最出名。",
+        look:"色澤暗紅自然、粒粒飽滿，頂部有白色小蒂點；太鮮紅艷可能燻過硫磺。",
+        smell:"淡淡果甜香；有刺鼻酸味即係燻過頭。",
+        touch:"乾身唔黐手，粒粒分明；黐埋一堆係受潮或者落咗糖。",
+        bad:["色澤鮮紅到唔自然", "黐手、結成一餅", "聞落有刺鼻硫磺味"],
+        keep:"入密實樽入雪櫃；煲湯臨尾先落，煮太耐會酸。" },
+      { id:"shiitake", name:"鮮冬菇", cat:"菇類", unit:"斤", price:[32,52], type:"mushroom", hue:["#9a744c","#b08a5c","#cfa873"], stem:"#efe0c2",
+        season:[10,11,12,1,2,3], seasonNote:"秋冬最香厚，菇菌未開晒先最嫩。",
+        look:"菇面色澤啡褐均勻、菇菌（傘底）潔白未全開；菇身完整冇黑斑。",
+        smell:"清新菇香，冇酸味同霉味。",
+        touch:"菇肉厚實有彈性，輕按唔出水；菇腳結實。",
+        bad:["傘底變黑、菇面有黏液", "菇身出水變軟", "聞落有酸餿味"],
+        keep:"用紙袋入雪櫃（唔好用膠袋焗住），3–4 日內食；沖一沖就好，唔好浸水。" },
+      { id:"enoki", name:"金針菇", cat:"菇類", unit:"包", price:[8,14], type:"enoki", hue:["#f2e8ce","#f8f2de","#fdfaf0"], stem:"#e8d9ae",
+        season:[1,2,3,4,5,6,7,8,9,10,11,12], seasonNote:"全年人工培植，打邊爐同蒜蓉蒸都啱。",
+        look:"菇身潔白、菇帽細粒完整，成束挺身；根部切口新鮮冇變色。",
+        smell:"清淡菇味，冇酸味；聞落酸即係擺耐咗。",
+        touch:"菇支爽身唔黐手，包裝入面冇積水。",
+        bad:["菇身發黃、黐滑拉絲", "包裝積水混濁", "聞落有酸味"],
+        keep:"原包裝入雪櫃，3–5 日內食；煮之前切走根部再撕開沖洗。" },
+      { id:"straw-mushroom", name:"草菇", cat:"菇類", unit:"斤", price:[36,58], type:"mushroom", hue:["#7a7264","#948a78","#bcb09a"], stem:"#e8e0cc",
+        season:[5,6,7,8,9,10], seasonNote:"夏天當造，蛋形未開傘最爽嫩。",
+        look:"菇身呈蛋形完整、色澤灰褐均勻，未開傘、冇裂口。",
+        smell:"淡淡草菇清香，冇酸味。",
+        touch:"結實沉手有彈性；開咗傘或者出水就老咗。",
+        bad:["菇身開傘、裂開見黑菌", "表面黐滑出水", "聞落酸餿"],
+        keep:"草菇唔襟擺，買返去即日或翌日煮；入雪櫃要用紙包住吸濕。" },
+      { id:"king-oyster", name:"杏鮑菇", cat:"菇類", unit:"斤", price:[28,45], type:"kingoyster", hue:["#c9b28a","#dcc49c","#eee2c8"], stem:"#f2e8d2",
+        season:[1,2,3,4,5,6,7,8,9,10,11,12], seasonNote:"全年培植，菇腳粗壯，煎香有鮑魚口感。",
+        look:"菇腳粗壯潔白、菇帽細小呈啡色；成支完整冇黑斑冇裂紋。",
+        smell:"淡淡杏仁香（係佢嘅特色），冇酸味。",
+        touch:"菇身結實沉手，按落有彈性；軟身出水就唔新鮮。",
+        bad:["菇腳變黃、出水變軟", "表面有霉斑黑點", "聞落有酸味"],
+        keep:"紙袋入雪櫃可放一星期；切片煎之前唔好洗太濕，印乾先煎得香。" },
+      { id:"radish", name:"白蘿蔔", cat:"蔬菜", unit:"斤", price:[7,13], type:"radish", hue:["#f2f0e4","#f8f7ee","#fdfcf6"], stem:"#6da34a",
+        season:[10,11,12,1,2], seasonNote:"秋冬蘿蔔最甜冇渣，「冬吃蘿蔔」冇講錯。",
+        look:"表皮光滑潔白、蘿蔔身筆直飽滿，頂部葉柄青綠；冇裂口冇黑斑。",
+        smell:"清新蘿蔔味，冇酸味。",
+        touch:"拎上手沉墜墜、硬實；輕身多數空心（糠心），敲落去聲響實淨先好。",
+        bad:["表皮有裂紋、黑斑", "拎上手輕飄飄（空心）", "切開中心有透明糠心紋"],
+        keep:"切走葉部（會搶水份）再入雪櫃，可放一星期；蘿蔔葉唔好浪費，可以炒嚟食。" },
+      { id:"corn", name:"粟米", cat:"蔬菜", unit:"條", price:[7,12], type:"corn", hue:["#eec33c","#f5d35c","#fae28a"], stem:"#6da34a",
+        season:[5,6,7,8,9,10], seasonNote:"夏秋最甜，粟米鬚仲濕潤先係新鮮摘。",
+        look:"粟米衣青綠濕潤、粟米鬚呈啡黃色未乾枯；揭開少少睇粟米粒排列整齊、飽滿到頂。",
+        smell:"清甜粟米香，冇酸味。",
+        touch:"隔衣輕按，粒粒飽滿有彈性、按落有少少汁；粒面凹陷即係老或者乾水。",
+        bad:["粟米衣乾枯發黃、鬚全黑", "粟米粒凹陷、排列疏落", "頂部粒未長滿、有蟲蛀"],
+        keep:"連衣入雪櫃，2–3 日內食，粟米糖份走得快，越早食越甜。" },
+      { id:"ribs", name:"排骨", cat:"肉類", unit:"斤", price:[58,88], type:"pork", hue:["#d98a94","#e5a7ae","#f3ccd0"], stem:"#f7e8e2",
+        season:[1,2,3,4,5,6,7,8,9,10,11,12], seasonNote:"全年都有，一字排最啱蒸，腩排炆煮最香。",
+        look:"肉色粉紅鮮潤、骨位潔白，肉同骨比例平均；脂肪薄薄一層就夠。",
+        smell:"淡淡鮮肉味，冇酸餿味。",
+        touch:"肉質結實有彈性，表面爽身唔黐手；骨髓位冇變色。",
+        bad:["肉色灰暗、骨位發黑", "表面黐手有黏液", "聞落有酸臭味"],
+        keep:"汆水後分包急凍最方便；新鮮排骨入雪櫃 1–2 日內煮。" }
+    ];
+    var FOODMAP = {}; FOODS.forEach(function(f){ FOODMAP[f.id]=f; });
+    /* 煮法建議：cook 點煮 / dish 招牌餸 / pair 配咩餸 */
+    var COOK = {
+      "choi-sum":{ cook:"白灼或者蒜蓉炒，大火快手 2 分鐘就起鑊，煮耐咗會黃會老。灼之前加少少油同糖，色澤更翠綠。", dish:"薑汁白灼菜心", pair:"配梅頭肉、蝦仁或者臘味一齊炒都好夾" },
+      "tong-choi":{ cook:"蒜蓉腐乳炒最經典，大火爆炒 1–2 分鐘，落鑊前要瀝乾水，唔好炒到出水變黑。", dish:"腐乳蒜蓉炒通菜", pair:"配辣椒、馬拉盞或者鹹魚碎，惹味一流" },
+      "gai-lan":{ cook:"白灼後淋蠔油，或者薑汁炒；莖粗嘅先斜切薄片，熟得均勻又爽口。", dish:"蠔油芥蘭", pair:"配牛肉片、臘腸或者瑤柱絲" },
+      "lettuce":{ cook:"蠔油生菜：滾水快灼 30 秒即起，淋熱油蠔油汁；生食做沙律包肉都得。", dish:"蠔油生菜", pair:"配蒜蓉、蠔油汁；韓式食法包住燒肉都好正" },
+      "bok-choy":{ cook:"滾湯、蒜蓉炒或者打邊爐，煮 2–3 分鐘就夠，耐煮會腍晒冇口感。", dish:"上湯白菜仔", pair:"配皮蛋鹹蛋滾湯，或者金華火腿吊味" },
+      "tomato":{ cook:"炒蛋要先炒香番茄出汁先落蛋；煲湯配薯仔炆牛腩都係佢嘅主場。", dish:"番茄炒蛋", pair:"配雞蛋、牛肉、薯仔，酸甜開胃" },
+      "bitter":{ cook:"怕苦先切薄片用鹽醃 10 分鐘揸走苦水；涼瓜炒蛋、炆排骨最家常。", dish:"苦瓜炒蛋", pair:"配雞蛋、排骨、豆豉鯪魚，甘苦平衡" },
+      "winter-melon":{ cook:"煲湯消暑一流，切大件連皮煲更清熱；冬瓜盅、炆火腩都係經典。", dish:"冬瓜粒湯飯", pair:"配瑤柱、蝦米、夜香花，鮮甜清暑" },
+      "broccoli":{ cook:"滾水加油鹽灼 2 分鐘保持翠綠爽脆；蒜蓉炒或者芝士焗都得。", dish:"蒜蓉炒西蘭花", pair:"配帶子、蝦仁、紅蘿蔔，顏色又靚又鮮" },
+      "sea-bass":{ cook:"清蒸 8–10 分鐘（視乎大細），蒸好淋滾油同豉汁；煎封兩面再炆都香。", dish:"清蒸鱸魚", pair:"配薑蔥、陳皮（果皮蒸更辟腥）、粉絲墊底吸汁" },
+      "prawn":{ cook:"白灼 2–3 分鐘見蝦身彎曲變紅即起，過火會韌；豉油王煎蝦就煎香兩邊再埋汁。", dish:"白灼海蝦", pair:"配薑蔥豉油、蒜蓉粉絲蒸，鮮甜最緊要" },
+      "crab":{ cook:"清蒸 15–20 分鐘（睇大細）最原汁原味，薑茶送食驅寒；避風塘炒就惹味之選。", dish:"清蒸肉蟹", pair:"配紫蘇葉辟腥、薑醋汁；糯米飯蒸蟹膏香到爆" },
+      "clam":{ cook:"吐沙後大火快炒，殼一開即起鑊，煮耐肉會縮；豉汁、豆豉辣椒最夾。", dish:"豉汁炒花甲", pair:"配豆豉、辣椒、粉絲（吸晒啲汁精華）" },
+      "pork":{ cook:"梅頭肉點煮都腍：叉燒、炒片、滾湯都得；醃肉記得加少少水同生粉先滑。", dish:"蜜汁叉燒", pair:"配菜心、洋蔥、菠蘿，炒餸百搭" },
+      "beef":{ cook:"炒牛肉要大火快炒、牛肉唔好炒全熟先夠滑；炆牛腩就慢火炆到腍。", dish:"菜心炒牛肉", pair:"配菜心、洋蔥、青椒；柱侯醬炆蘿蔔牛腩" },
+      "chicken":{ cook:"白切雞要浸熟唔好滾熟，皮先爽肉先滑；豉汁蒸、鹽焗都係好選擇。", dish:"白切雞", pair:"配薑蓉、沙薑粉；冬菇蒸雞就配乾冬菇最香" },
+      "egg":{ cook:"蒸水蛋水蛋比例 1:1.5，細火蒸 8 分鐘滑到鏡面；炒蛋落鑊前加少少奶更滑。", dish:"蝦米蒸水蛋", pair:"配蝦米、番茄、苦瓜，家常百搭" },
+      "tofu":{ cook:"板豆腐啱煎封同炆煮：煎到兩面金黃再炆，吸汁一流；麻婆豆腐用嫩豆腐另計。", dish:"紅燒豆腐", pair:"配冬菇、肉碎、魚香汁；煎豆腐配生菜包" },
+      "scallop":{ cook:"煎帶子：印乾水份，大火每邊煎 1 分鐘至金黃就夠，生熟啱啱好先甜；蒜蓉粉絲蒸都得。", dish:"香煎帶子", pair:"配西蘭花、蘆筍、牛油蒜蓉汁" },
+      "oyster":{ cook:"薑蔥蠔油煲：先爆薑蔥，蠔汆水 30 秒再落煲兜勻，生食要揀刺身級同即開即食。", dish:"薑蔥生蠔煲", pair:"配薑蔥、生菜墊底吸汁；炸蠔就配沙律醬" },
+      "squid":{ cook:"大火快炒 1–2 分鐘即起，煮耐即刻韌過橡筋；椒鹽魷魚須係大排檔名物。", dish:"椒鹽鮮魷", pair:"配椒鹽、唐生菜、豉汁青椒炒都夾" },
+      "grouper":{ cook:"清蒸最考功夫：大火蒸 10–12 分鐘，魚眼凸出即熟；蒸好先淋熟油豉汁。", dish:"清蒸石斑", pair:"配薑絲蔥絲、果皮；魚頭魚腩可做豆腐煲" },
+      "abalone":{ cook:"鮮鮑刷淨後清蒸 8–10 分鐘，或者切片快炒；炆鮑魚就要慢火炆到入味。", dish:"蒜蓉蒸鮑魚", pair:"配粉絲、蒜蓉；炆就配冬菇、花膠" },
+      "dried-scallop":{ cook:"浸發 30 分鐘至軟，蒸 10 分鐘更香；煲粥煲湯成粒落，撕絲炒蛋炒飯都係高級配角。", dish:"瑤柱蛋白炒飯", pair:"配蛋白、菜粒、冬瓜粒湯，提鮮百搭" },
+      "dried-shrimp":{ cook:"浸軟後爆香先出味，炒菜蒸蛋落一把即刻鮮；蝦米浸水唔好倒，可以留嚟煮餸。", dish:"蝦米蒸水蛋", pair:"配粉絲、白菜、節瓜，家常鮮味來源" },
+      "beancurd-stick":{ cook:"浸軟後炆餸最入味，枝竹羊腩煲係冬日名菜；腐竹糖水就配白果雞蛋。", dish:"枝竹羊腩煲", pair:"配羊腩、冬菇、馬蹄；糖水配白果薏米" },
+      "vermicelli":{ cook:"浸軟就煮得，粉絲吸汁力強：煮餸要留返啲汁俾佢吸，唔好煮太耐會糊。", dish:"蒜蓉粉絲蒸帶子", pair:"配蒜蓉海鮮、蝦米白菜煲，吸汁精華" },
+      "dried-shiitake":{ cook:"浸發後炆餸最香，浸菇水係寶唔好倒；炆雞炆排骨落幾隻，成煲餸升呢。", dish:"冬菇炆雞", pair:"配雞、排骨、鮑魚；切絲炒飯炒麵提香" },
+      "goji":{ cook:"煲湯臨尾 10 分鐘先落，煮太耐會變酸；泡茶、蒸蛋、燉湯都係輕養生配角。", dish:"杞子蒸蛋", pair:"配菊花泡茶、雞湯、淮山煲湯" },
+      "shiitake":{ cook:"鮮冬菇唔使浸，沖淨切片大火炒香；蒸雞、炆餸、串燒都啱，菇香比乾菇清新。", dish:"鮮冬菇蒸雞", pair:"配雞、肉片、粉絲；蒜蓉牛油炒好香" },
+      "enoki":{ cook:"打邊爐淥 1 分鐘就食得；蒜蓉牛油焗、肥牛卷金針菇都係人氣煮法。記得煮熟先食。", dish:"肥牛金針菇卷", pair:"配肥牛、蒜蓉、粉絲，邊爐必備" },
+      "straw-mushroom":{ cook:"草菇易出水，先汆水再炒；扒菜膽、蠔油草菇簡單又好食，煮耐會縮水變韌。", dish:"蠔油草菇", pair:"配菜膽、肉片、豆腐煲" },
+      "king-oyster":{ cook:"切片或者手撕，大火煎到兩面金黃，口感似鮑魚；乾身先落鑊，煎出嚟先香口。", dish:"椒鹽杏鮑菇", pair:"配椒鹽、蒜蓉牛油；切片做素鮑魚" },
+      "radish":{ cook:"蘿蔔炆餸要炆到透明入味；蘿蔔糕、清湯蘿蔔牛腩都係冬日主角，滾湯就清甜。", dish:"清湯蘿蔔牛腩", pair:"配牛腩、排骨、魚蛋；蘿蔔絲炒蝦米" },
+      "corn":{ cook:"成條烚 10 分鐘或者蒸 15 分鐘，趁熱食最甜；粟米粒炒蛋、煲湯連芯煲更甜。", dish:"粟米魚肚羹", pair:"配雞蛋、魚肚、排骨湯；粟米鬚可煲水" },
+      "ribs":{ cook:"豆豉蒸排骨醃 20 分鐘大火蒸 12 分鐘；炆排骨先煎香再炆，酸梅、柱侯都夾。", dish:"豆豉蒸排骨", pair:"配豆豉、南瓜墊底、陳皮；糖醋排骨配菠蘿" }
+    };
+    var CATS = ["全部","蔬菜","海鮮","肉類","菇類","乾貨","其他"];
+    var MONTHS = ["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"];
+    var TIPS = [
+      "買魚記得望魚鰓：鮮紅色先係新鮮，變啡灰即刻放低。",
+      "菜檔臨收工通常平啲，但要逐棵揀清楚，謝咗嘅菜平都唔好買。",
+      "蝦頭變黑唔一定壞，但蝦頭同身分離、殼肉鬆開就真係唔新鮮。",
+      "揀蟹最緊要沉手：同樣大細，越重越多肉，輕飄飄嗰啲係水蟹。",
+      "番茄太硬係未熟，買返去放室溫兩日追熟，唔好直接入雪櫃。",
+      "花甲買返去要用鹽水浸佢吐沙，水要鹹到似海水，浸一兩個鐘就得。",
+      "豬肉表面黐手係變壞先兆，無論幾平都唔好買。",
+      "西蘭花花蕾開黃花即係老咗，揀花粒緊密深綠嗰啲最爽甜。",
+      "雞蛋殼越粗糙、越啞面通常越新鮮；光滑反光嗰啲放得耐咗。",
+      "冬瓜皮上面嘅白粉霜係新鮮標誌，唔好以為係污糟抺走佢。",
+      "買餸前睇下當造表：當造嘅餸唔單止平，味道仲贏成條街。",
+      "豆腐聞到酸味即係壞咗，豆香先係新鮮，返去記得換水浸。"
+    ];
+    var RANKS = [
+      { min:0, name:"街市新手" }, { min:60, name:"買餸學徒" }, { min:150, name:"街市熟客" },
+      { min:300, name:"揀餸好手" }, { min:500, name:"檔主殺手" }, { min:800, name:"揀餸王" }
+    ];
+
+    /* ---------- 小工具 ---------- */
+    function $(s, r){ return (r||document).querySelector(s); }
+    function $all(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+    function rnd(n){ return Math.floor(Math.random()*n); }
+    function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=rnd(i+1), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+    function pick(a){ return a[rnd(a.length)]; }
+    function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+    function money(n){ return "$" + (Math.round(n*10)/10).toString().replace(/\.0$/,""); }
+    function midPrice(f){ return (f.price[0]+f.price[1])/2; }
+    function nowMonth(){ return new Date().getMonth()+1; }
+    function inSeason(f, m){ return f.season.indexOf(m||nowMonth()) >= 0; }
+    function seasonText(f){
+      if(f.season.length >= 12) return "全年都有";
+      var runs=[], start=f.season[0], prev=f.season[0];
+      for(var i=1;i<=f.season.length;i++){
+        var cur = f.season[i % f.season.length];
+        if(i<f.season.length && cur === prev+1){ prev=cur; continue; }
+        runs.push(start===prev ? start+"月" : start+"–"+prev+"月");
+        start=cur; prev=cur;
+        if(i>=f.season.length) break;
+      }
+      return runs.join("、");
+    }
+    /* 將顏色變灰變暗（唔新鮮效果） */
+    function dull(hex, amt){
+      var n = parseInt(hex.slice(1),16), r=(n>>16)&255, g=(n>>8)&255, b=n&255;
+      var gray = (r+g+b)/3;
+      r = Math.round(r+(gray-r)*amt); g = Math.round(g+(gray-g)*amt); b = Math.round(b+(gray-b)*amt);
+      var dk = 1 - amt*0.25;
+      return "rgb("+Math.round(r*dk)+","+Math.round(g*dk)+","+Math.round(b*dk)+")";
+    }
+    var toastTimer = null;
+    function toast(msg){
+      var t = $("#toast"); t.textContent = msg; t.classList.add("on");
+      clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 2200);
+    }
+
+    /* ---------- 紙藝 SVG 食材繪畫 ----------
+       freshness: 0 新鮮 / 1 麻麻地 / 2 唔新鮮 */
+    function spots(x, y, n, seed){
+      var s=""; for(var i=0;i<n;i++){ var px = x + ((seed*37+i*53)%70)-35, py = y + ((seed*29+i*41)%44)-22;
+        s += '<ellipse cx="'+px+'" cy="'+py+'" rx="'+(4+((seed+i)%3)*2)+'" ry="'+(3+((seed+i)%2)*2)+'" fill="#6d5638" opacity=".45"/>'; }
+      return s;
+    }
+    function drawFood(f, fr){
+      fr = fr||0;
+      var c = f.hue.map(function(h){ return fr===0? h : dull(h, fr===1? .35 : .62); });
+      var stem = fr===0? f.stem : dull(f.stem, fr===1? .3 : .55);
+      var droop = fr===0? 0 : fr===1? 7 : 15;
+      var extra = fr===2 ? spots(110,95,4,f.id.length) : fr===1 ? spots(120,80,1,f.id.length+2) : "";
+      var inner = "";
+      switch(f.type){
+        case "leafy": {
+          var leaves="";
+          for(var i=0;i<5;i++){ var a=-38+i*19+ (i<2? -droop : i>2? droop : 0);
+            leaves += '<g transform="rotate('+a+' 110 150)"><path d="M110 152 C 96 108, 98 66, 110 34 C 122 66, 124 108, 110 152 Z" fill="'+c[i%3]+'" stroke="#3d2b1a" stroke-width="2.5"/><path d="M110 146 L110 44" stroke="'+stem+'" stroke-width="3" fill="none"/></g>'; }
+          inner = leaves + '<path d="M84 152 L136 152 L130 168 L90 168 Z" fill="'+stem+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            (f.id==="choi-sum" ? '<circle cx="110" cy="30" r="6" fill="#f2c230" stroke="#3d2b1a" stroke-width="2"/><circle cx="97" cy="42" r="4.5" fill="#f2c230" stroke="#3d2b1a" stroke-width="1.6"/><circle cx="124" cy="42" r="4.5" fill="#f2c230" stroke="#3d2b1a" stroke-width="1.6"/>' : "");
+          break; }
+        case "lettuce": {
+          inner = '<path d="M110 46 C 66 46, 48 84, 52 116 C 55 146, 80 162, 110 162 C 140 162, 165 146, 168 116 C 172 84, 154 46, 110 46 Z" fill="'+c[1]+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<path d="M110 58 C 84 66, 72 92, 76 118 C 79 140, 92 150, 110 150 C 128 150, 141 140, 144 118 C 148 92, 136 66, 110 58 Z" fill="'+c[2]+'" stroke="#3d2b1a" stroke-width="2"/>' +
+            '<path d="M110 74 C 98 84, 94 104, 97 122 C 99 134, 104 138, 110 138 C 116 138, 121 134, 123 122 C 126 104, 122 84, 110 74 Z" fill="'+stem+'" stroke="#3d2b1a" stroke-width="2"/>' +
+            '<path d="M60 92 C 76 84, 92 84, 104 90 M116 90 C 128 84, 144 84, 160 92" stroke="'+c[0]+'" stroke-width="3" fill="none"/>';
+          break; }
+        case "bokchoy": {
+          var bl="";
+          for(var j=0;j<4;j++){ var bx=76+j*23, ba=(j-1.5)*9 + (j<2?-droop/2:droop/2);
+            bl += '<g transform="rotate('+ba+' '+bx+' 158)"><path d="M'+bx+' 158 C '+(bx-13)+' 118, '+(bx-11)+' 78, '+bx+' 56 C '+(bx+11)+' 78, '+(bx+13)+' 118, '+bx+' 158 Z" fill="'+c[j%2]+'" stroke="#3d2b1a" stroke-width="2.5"/><path d="M'+bx+' 152 L'+bx+' 66" stroke="'+c[2]+'" stroke-width="4"/></g>'; }
+          inner = bl + '<path d="M66 156 L154 156 L148 170 L72 170 Z" fill="'+c[2]+'" stroke="#3d2b1a" stroke-width="2.5"/>';
+          break; }
+        case "tomato": {
+          inner = '<circle cx="110" cy="112" r="58" fill="'+c[0]+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<ellipse cx="88" cy="88" rx="20" ry="13" fill="#ffffff" opacity="'+(fr===0? .38 : .12)+'" transform="rotate(-24 88 88)"/>' +
+            '<path d="M110 58 L110 44 M92 56 C 100 46, 120 46, 128 56 C 120 60, 100 60, 92 56 Z" fill="'+stem+'" stroke="#3d2b1a" stroke-width="2.2"/>' +
+            '<path d="M86 130 C 96 140, 124 140, 134 130" stroke="'+c[1]+'" stroke-width="4" fill="none" opacity=".7"/>';
+          break; }
+        case "bitter": {
+          var bumps="";
+          for(var b=0;b<4;b++) for(var b2=0;b2<5;b2++){ bumps += '<circle cx="'+(86+b*16)+'" cy="'+(66+b2*22)+'" r="6.5" fill="'+c[2]+'" stroke="#3d2b1a" stroke-width="1.4"/>'; }
+          inner = '<path d="M110 34 C 88 34, 80 62, 80 104 C 80 146, 92 172, 110 172 C 128 172, 140 146, 140 104 C 140 62, 132 34, 110 34 Z" fill="'+c[0]+'" stroke="#3d2b1a" stroke-width="2.5"/>' + bumps +
+            '<path d="M104 40 L104 166 M116 40 L116 166" stroke="'+c[1]+'" stroke-width="3" opacity=".6"/>';
+          break; }
+        case "melon": {
+          inner = '<path d="M110 40 C 66 40, 48 76, 48 110 C 48 146, 72 168, 110 168 C 148 168, 172 146, 172 110 C 172 76, 154 40, 110 40 Z" fill="'+c[1]+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<ellipse cx="110" cy="72" rx="42" ry="17" fill="#ffffff" opacity="'+(fr===0? .5 : .15)+'"/>' +
+            '<path d="M78 58 C 70 92, 70 128, 80 156 M110 52 L110 164 M142 58 C 150 92, 150 128, 140 156" stroke="'+c[0]+'" stroke-width="3.5" fill="none" opacity=".65"/>' +
+            '<path d="M102 38 C 106 30, 116 30, 120 38" stroke="#3d2b1a" stroke-width="3" fill="none"/>';
+          break; }
+        case "broccoli": {
+          inner = '<path d="M96 118 L124 118 L132 168 C 132 174, 88 174, 88 168 Z" fill="'+stem+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<circle cx="82" cy="92" r="27" fill="'+c[1]+'" stroke="#3d2b1a" stroke-width="2.5"/><circle cx="138" cy="92" r="27" fill="'+c[1]+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<circle cx="110" cy="72" r="32" fill="'+c[0]+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<circle cx="96" cy="62" r="5" fill="'+c[2]+'"/><circle cx="122" cy="58" r="4" fill="'+c[2]+'"/><circle cx="112" cy="82" r="4.5" fill="'+c[2]+'"/><circle cx="84" cy="84" r="4" fill="'+c[2]+'"/><circle cx="136" cy="84" r="4" fill="'+c[2]+'"/>' +
+            (fr===2 ? '<circle cx="126" cy="66" r="6" fill="#e9c33c" stroke="#3d2b1a" stroke-width="1.6"/><circle cx="94" cy="52" r="5" fill="#e9c33c" stroke="#3d2b1a" stroke-width="1.6"/>' : "");
+          break; }
+        case "fish": {
+          var gill = fr===0? "#d94f30" : fr===1? "#a8583f" : "#7a6a58";
+          inner = '<path d="M28 108 C 62 66, 128 56, 168 84 L192 62 C 194 84, 194 106, 190 128 L166 110 C 128 140, 62 142, 28 108 Z" fill="'+c[1]+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<path d="M52 96 C 84 74, 130 70, 158 88" stroke="'+c[2]+'" stroke-width="4" fill="none" opacity=".8"/>' +
+            '<path d="M96 66 C 104 56, 118 54, 126 62 C 118 68, 104 70, 96 66 Z" fill="'+c[0]+'" stroke="#3d2b1a" stroke-width="2"/>' +
+            '<path d="M62 82 C 56 96, 56 112, 63 124" stroke="'+gill+'" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+            '<circle cx="48" cy="94" r="8.5" fill="#fff" stroke="#3d2b1a" stroke-width="2.2"/>' +
+            (fr===0 ? '<circle cx="48" cy="94" r="4.5" fill="#20303a"/><circle cx="45.5" cy="91.5" r="1.8" fill="#fff"/>' : fr===1 ? '<circle cx="48" cy="94" r="4.5" fill="#5a6a72"/>' : '<circle cx="48" cy="94" r="5" fill="#c8c2b2"/>') +
+            '<path d="M84 128 C 96 138, 112 139, 122 132" stroke="'+c[0]+'" stroke-width="3.5" fill="none"/>';
+          break; }
+        case "shrimp": {
+          inner = '<path d="M58 138 C 44 104, 62 66, 98 54 C 128 44, 158 58, 166 84 C 172 104, 160 122, 142 126 C 152 108, 146 88, 128 82 C 104 74, 82 92, 84 116 C 85 130, 76 140, 58 138 Z" fill="'+c[0]+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<path d="M96 62 C 88 82, 88 104, 96 122 M118 58 C 112 80, 113 104, 122 120 M140 66 C 136 84, 137 102, 144 114" stroke="'+c[2]+'" stroke-width="3.5" fill="none"/>' +
+            '<path d="M60 140 L44 158 M72 142 L62 162 M86 140 L82 160" stroke="#3d2b1a" stroke-width="3" stroke-linecap="round"/>' +
+            '<path d="M150 60 C 168 44, 182 40, 196 42 M146 70 C 162 58, 176 56, 188 60" stroke="#3d2b1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
+            '<circle cx="158" cy="76" r="4.5" fill="'+(fr===2? "#4a3a30" : "#20303a")+'"/>' +
+            (fr===2 ? '<path d="M120 52 C 128 44, 140 44, 146 50 L138 60 C 130 60, 124 58, 120 52 Z" fill="#4a3a30" opacity=".75"/>' : "");
+          break; }
+        case "crab": {
+          var legs="";
+          for(var l=0;l<3;l++){ legs += '<path d="M58 '+(96+l*16)+' C 38 '+(92+l*18)+', 28 '+(104+l*16)+', 22 '+(118+l*14)+'" stroke="'+c[0]+'" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M162 '+(96+l*16)+' C 182 '+(92+l*18)+', 192 '+(104+l*16)+', 198 '+(118+l*14)+'" stroke="'+c[0]+'" stroke-width="7" fill="none" stroke-linecap="round"/>'; }
+          inner = legs +
+            '<path d="M52 66 C 40 48, 50 34, 64 40 C 76 45, 76 62, 66 72 Z" fill="'+c[1]+'" stroke="#3d2b1a" stroke-width="2.5"/><path d="M168 66 C 180 48, 170 34, 156 40 C 144 45, 144 62, 154 72 Z" fill="'+c[1]+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<path d="M110 66 C 76 66, 58 88, 58 112 C 58 140, 80 156, 110 156 C 140 156, 162 140, 162 112 C 162 88, 144 66, 110 66 Z" fill="'+c[0]+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<path d="M78 96 C 92 88, 128 88, 142 96 M76 122 C 92 132, 128 132, 144 122" stroke="'+c[2]+'" stroke-width="4" fill="none" opacity=".8"/>' +
+            '<path d="M96 154 L110 132 L124 154 Z" fill="'+c[2]+'" stroke="#3d2b1a" stroke-width="2"/>' +
+            '<circle cx="92" cy="72" r="4" fill="#20303a"/><circle cx="128" cy="72" r="4" fill="#20303a"/>';
+          break; }
+        case "clam": {
+          inner = '<path d="M110 158 C 66 158, 44 132, 46 104 L174 104 C 176 132, 154 158, 110 158 Z" fill="'+c[1]+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<path d="M110 46 C 148 46, 172 72, 174 104 L46 104 C 48 72, 72 46, 110 46 Z" fill="'+c[0]+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<path d="M66 96 C 76 70, 92 58, 110 56 M132 60 C 146 70, 154 82, 158 96" stroke="'+c[2]+'" stroke-width="4" fill="none" opacity=".8"/>' +
+            (fr===0 ? '<path d="M96 104 C 100 92, 120 92, 124 104 Z" fill="#e8975a" stroke="#3d2b1a" stroke-width="2"/>' : fr===2 ? '<path d="M88 104 C 96 96, 124 96, 132 104 L132 116 C 118 110, 102 110, 88 116 Z" fill="#8a7a5e" stroke="#3d2b1a" stroke-width="2"/>' : '<path d="M98 104 C 102 96, 118 96, 122 104 Z" fill="#d98a54" stroke="#3d2b1a" stroke-width="2"/>') +
+            '<path d="M62 128 C 84 120, 136 120, 158 128" stroke="'+c[2]+'" stroke-width="4" fill="none" opacity=".7"/>';
+          break; }
+        case "pork": case "beef": {
+          inner = '<path d="M46 84 C 46 62, 70 50, 110 50 C 152 50, 174 64, 174 92 C 174 128, 148 156, 108 156 C 68 156, 46 122, 46 84 Z" fill="'+c[0]+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<path d="M66 84 C 84 72, 104 78, 112 94 C 120 110, 106 124, 88 124 C 68 124, 60 98, 66 84 Z" fill="'+c[1]+'" opacity=".85"/>' +
+            '<path d="M126 66 C 140 78, 142 96, 132 110 M84 140 C 100 148, 124 146, 138 136" stroke="'+stem+'" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9"/>' +
+            '<path d="M70 66 C 84 58, 104 56, 120 60" stroke="#ffffff" stroke-width="5" fill="none" opacity="'+(fr===0? .35 : .1)+'" stroke-linecap="round"/>';
+          break; }
+        case "chicken": {
+          inner = '<path d="M66 118 C 52 92, 66 62, 98 54 C 132 46, 164 66, 168 98 C 171 128, 148 152, 112 154 C 88 155, 74 140, 66 118 Z" fill="'+c[1]+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<path d="M84 84 C 100 70, 128 68, 144 82" stroke="'+c[2]+'" stroke-width="5" fill="none" opacity=".8"/>' +
+            '<circle cx="76" cy="58" r="15" fill="'+c[1]+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<path d="M64 48 C 60 38, 68 32, 73 38 C 76 30, 86 32, 85 41 C 90 36, 97 41, 92 48 C 84 43, 72 43, 64 48 Z" fill="'+f.stem+'" stroke="#3d2b1a" stroke-width="2"/>' +
+            '<path d="M88 56 L102 61 L88 67 Z" fill="#e9a13b" stroke="#3d2b1a" stroke-width="2"/>' +
+            '<circle cx="74" cy="56" r="3" fill="'+(fr===2? "#9a8a72" : "#20303a")+'"/>' +
+            '<path d="M96 152 L92 168 M126 150 L128 166" stroke="#e9a13b" stroke-width="5" stroke-linecap="round"/>' +
+            '<path d="M150 96 C 164 88, 176 90, 182 100 C 172 108, 158 108, 150 104 Z" fill="'+c[0]+'" stroke="#3d2b1a" stroke-width="2.2"/>';
+          break; }
+        case "egg": {
+          inner = '<ellipse cx="72" cy="128" rx="27" ry="34" fill="'+c[0]+'" stroke="#3d2b1a" stroke-width="2.5" transform="rotate(-9 72 128)"/>' +
+            '<ellipse cx="118" cy="118" rx="29" ry="37" fill="'+c[1]+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<ellipse cx="156" cy="132" rx="25" ry="31" fill="'+c[0]+'" stroke="#3d2b1a" stroke-width="2.5" transform="rotate(10 156 132)"/>' +
+            '<ellipse cx="106" cy="96" rx="7" ry="10" fill="#ffffff" opacity="'+(fr===0? .25 : .55)+'" transform="rotate(-14 106 96)"/>' +
+            (fr===2 ? '<path d="M96 84 L108 100 L100 108 L114 124" stroke="#6d5638" stroke-width="2.5" fill="none"/>' : "") +
+            '<path d="M40 164 C 80 156, 150 156, 184 164" stroke="#3d2b1a" stroke-width="3" fill="none" opacity=".35"/>';
+          break; }
+        case "tofu": {
+          inner = '<path d="M52 92 L104 78 L104 128 L52 140 Z" fill="'+c[0]+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<path d="M108 76 L162 88 L162 138 L108 126 Z" fill="'+c[1]+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<path d="M66 130 L150 112" stroke="'+c[2]+'" stroke-width="4" opacity=".8"/>' +
+            '<ellipse cx="106" cy="152" rx="66" ry="9" fill="#b9d3d8" opacity=".55"/>' +
+            (fr===2 ? '<path d="M70 96 C 78 92, 88 94, 92 100" stroke="#9aa04e" stroke-width="4" fill="none"/><circle cx="140" cy="104" r="5" fill="#9aa04e" opacity=".7"/>' : "");
+          break; }
+        case "scallop": case "abalone": {
+          inner = '<path d="M110 168 C 66 168, 46 140, 48 108 L172 108 C 174 140, 154 168, 110 168 Z" fill="'+c[1]+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<path d="M110 44 C 146 44, 170 72, 172 108 L48 108 C 50 72, 74 44, 110 44 Z" fill="'+c[0]+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<path d="M74 100 C 82 70, 94 56, 110 54 M132 58 C 144 70, 150 84, 152 100" stroke="'+c[2]+'" stroke-width="4" fill="none" opacity=".85"/>' +
+            '<ellipse cx="110" cy="112" rx="21" ry="17" fill="'+(f.type==="abalone"? c[1] : "#f7ead2")+'" stroke="#3d2b1a" stroke-width="2.2"/>' +
+            '<path d="M96 106 C 102 100, 118 100, 124 106" stroke="'+stem+'" stroke-width="5" fill="none" stroke-linecap="round"/>';
+          break; }
+        case "oyster": {
+          inner = '<path d="M56 118 C 50 84, 76 56, 112 54 C 148 52, 170 80, 166 114 C 162 146, 134 162, 104 160 C 76 158, 60 142, 56 118 Z" fill="'+c[0]+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<path d="M68 112 C 66 90, 84 70, 110 68 C 136 66, 154 86, 152 110 C 150 134, 130 148, 106 146 C 84 144, 70 132, 68 112 Z" fill="'+c[1]+'" stroke="#3d2b1a" stroke-width="2"/>' +
+            '<path d="M84 110 C 84 94, 98 84, 112 86 C 128 88, 136 100, 132 114 C 128 128, 112 134, 100 128 C 90 124, 84 118, 84 110 Z" fill="'+c[2]+'" stroke="#3d2b1a" stroke-width="2"/>' +
+            '<path d="M94 104 C 100 98, 112 96, 120 100" stroke="#ffffff" stroke-width="4" fill="none" opacity="'+(fr===0? .5 : .15)+'" stroke-linecap="round"/>';
+          break; }
+        case "squid": {
+          inner = '<path d="M110 30 C 92 52, 84 82, 88 112 L132 112 C 136 82, 128 52, 110 30 Z" fill="'+c[1]+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<path d="M88 66 C 74 58, 62 60, 56 70 C 66 78, 80 78, 88 74 Z" fill="'+c[0]+'" stroke="#3d2b1a" stroke-width="2.2"/><path d="M132 66 C 146 58, 158 60, 164 70 C 154 78, 140 78, 132 74 Z" fill="'+c[0]+'" stroke="#3d2b1a" stroke-width="2.2"/>' +
+            '<circle cx="98" cy="88" r="3" fill="'+stem+'"/><circle cx="122" cy="88" r="3" fill="'+stem+'"/><circle cx="110" cy="102" r="3" fill="'+stem+'"/>' +
+            '<path d="M92 112 C 90 130, 86 146, 80 160 M102 112 C 101 132, 99 148, 96 162 M114 112 C 115 132, 117 148, 120 162 M126 112 C 128 130, 132 146, 138 158" stroke="'+c[0]+'" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+            '<circle cx="99" cy="58" r="4.5" fill="#20303a"/><circle cx="121" cy="58" r="4.5" fill="#20303a"/>';
+          break; }
+        case "driedscallop": {
+          inner = '<ellipse cx="76" cy="128" rx="24" ry="19" fill="'+c[0]+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<ellipse cx="118" cy="118" rx="26" ry="21" fill="'+c[1]+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<ellipse cx="152" cy="134" rx="22" ry="17" fill="'+c[0]+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<path d="M100 108 C 108 102, 128 102, 136 108 M60 120 C 66 114, 84 114, 90 120 M136 126 C 142 121, 156 121, 162 126" stroke="'+stem+'" stroke-width="3.5" fill="none"/>' +
+            '<path d="M104 96 C 112 88, 128 88, 134 96" stroke="'+c[2]+'" stroke-width="5" fill="none" stroke-linecap="round"/>';
+          break; }
+        case "beancurd": {
+          inner = '<g transform="rotate(-14 110 104)"><rect x="66" y="46" width="15" height="112" rx="6" fill="'+c[0]+'" stroke="#3d2b1a" stroke-width="2.5"/><rect x="88" y="42" width="15" height="118" rx="6" fill="'+c[1]+'" stroke="#3d2b1a" stroke-width="2.5"/><rect x="110" y="46" width="15" height="112" rx="6" fill="'+c[0]+'" stroke="#3d2b1a" stroke-width="2.5"/><rect x="132" y="50" width="15" height="106" rx="6" fill="'+c[2]+'" stroke="#3d2b1a" stroke-width="2.5"/></g>' +
+            '<path d="M56 96 C 90 86, 130 86, 166 96" stroke="'+stem+'" stroke-width="6" fill="none" stroke-linecap="round"/>';
+          break; }
+        case "vermicelli": {
+          inner = '<ellipse cx="110" cy="112" rx="62" ry="44" fill="'+c[0]+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<path d="M66 100 C 84 84, 104 92, 96 106 C 88 120, 70 116, 76 102 M96 92 C 116 78, 142 88, 134 104 C 127 118, 104 118, 108 102 M84 128 C 104 116, 132 122, 126 134 C 120 146, 92 144, 92 132" stroke="'+c[2]+'" stroke-width="4" fill="none"/>' +
+            '<path d="M60 84 C 84 66, 138 66, 160 84" stroke="'+stem+'" stroke-width="4" fill="none" opacity=".7"/>';
+          break; }
+        case "mushroom": {
+          inner = '<path d="M46 100 C 46 62, 76 42, 110 42 C 144 42, 174 62, 174 100 C 150 90, 132 96, 110 96 C 88 96, 70 90, 46 100 Z" fill="'+c[0]+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<path d="M84 94 L136 94 L146 158 C 147 168, 73 168, 74 158 Z" fill="'+stem+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<ellipse cx="84" cy="66" rx="11" ry="7" fill="#ffffff" opacity="'+(fr===0? .3 : .1)+'" transform="rotate(-16 84 66)"/><circle cx="132" cy="60" r="6" fill="'+c[2]+'" opacity=".8"/><circle cx="146" cy="76" r="4.5" fill="'+c[2]+'" opacity=".7"/>' +
+            '<path d="M92 108 L92 150 M110 108 L110 152 M128 108 L128 150" stroke="'+c[1]+'" stroke-width="3" opacity=".45"/>';
+          break; }
+        case "enoki": {
+          var en="";
+          for(var e2=0;e2<7;e2++){ var ex=72+e2*12;
+            en += '<path d="M'+ex+' 168 L'+ex+' '+(76+(e2%3)*8)+'" stroke="'+c[0]+'" stroke-width="4.5" stroke-linecap="round"/><ellipse cx="'+ex+'" cy="'+(70+(e2%3)*8)+'" rx="7" ry="5.5" fill="'+c[1]+'" stroke="#3d2b1a" stroke-width="1.8"/>'; }
+          inner = en + '<path d="M62 166 L158 166 L152 178 L68 178 Z" fill="'+stem+'" stroke="#3d2b1a" stroke-width="2.5"/>';
+          break; }
+        case "kingoyster": {
+          inner = '<path d="M84 84 L136 84 L142 156 C 143 168, 77 168, 78 156 Z" fill="'+stem+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<path d="M64 86 C 64 58, 84 44, 110 44 C 136 44, 156 58, 156 86 C 128 78, 92 78, 64 86 Z" fill="'+c[0]+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<ellipse cx="88" cy="62" rx="12" ry="6" fill="#ffffff" opacity="'+(fr===0? .3 : .1)+'" transform="rotate(-14 88 62)"/>' +
+            '<path d="M96 108 C 100 126, 100 142, 96 156 M124 108 C 120 126, 120 142, 124 156" stroke="'+c[1]+'" stroke-width="3.5" fill="none" opacity=".6"/>';
+          break; }
+        case "radish": {
+          inner = '<g transform="rotate(24 110 104)"><path d="M96 62 C 96 52, 102 44, 110 44 C 118 44, 124 52, 124 62 L121 128 C 120 148, 114 162, 110 170 C 106 162, 100 148, 99 128 Z" fill="'+c[0]+'" stroke="#3d2b1a" stroke-width="2.5"/>' +
+            '<path d="M100 92 L120 92 M101 116 L119 116 M103 138 L117 138" stroke="'+c[1]+'" stroke-width="3"/></g>' +
+            '<path d="M96 50 C 84 34, 70 30, 58 34 C 66 46, 80 52, 92 54 M118 48 C 124 30, 136 22, 150 24 C 146 38, 134 48, 122 52 M108 44 C 108 28, 114 16, 124 10 C 128 24, 122 38, 114 46 Z" fill="'+stem+'" stroke="#3d2b1a" stroke-width="2.2"/>';
+          break; }
+        case "corn": {
+          var rows="";
+          for(var r2=0;r2<5;r2++) for(var c2=0;c2<4;c2++){ rows += '<circle cx="'+(92+c2*12)+'" cy="'+(62+r2*17)+'" r="5.2" fill="'+( (r2+c2)%2? c[1] : c[2])+'" stroke="#3d2b1a" stroke-width="1.2"/>'; }
+          inner = '<path d="M84 52 C 84 44, 136 44, 136 52 L134 140 C 134 156, 86 156, 86 140 Z" fill="'+c[0]+'" stroke="#3d2b1a" stroke-width="2.5"/>' + rows +
+            '<path d="M86 108 C 64 122, 54 144, 56 168 C 76 162, 88 146, 90 124 Z" fill="'+stem+'" stroke="#3d2b1a" stroke-width="2.2"/>' +
+            '<path d="M134 108 C 156 122, 166 144, 164 168 C 144 162, 132 146, 130 124 Z" fill="'+stem+'" stroke="#3d2b1a" stroke-width="2.2"/>' +
+            '<path d="M98 40 C 106 30, 118 28, 126 34" stroke="'+stem+'" stroke-width="4" fill="none" stroke-linecap="round"/>';
+          break; }
+        case "berries": {
+          var ber="";
+          [[84,96],[110,84],[136,96],[96,122],[124,120],[110,144],[78,138],[144,138]].forEach(function(p, bi){
+            ber += '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="14" fill="'+c[bi%3]+'" stroke="#3d2b1a" stroke-width="2.2"/><circle cx="'+(p[0]-4)+'" cy="'+(p[1]-5)+'" r="3.5" fill="#ffffff" opacity="'+(fr===0? .45 : .15)+'"/>'; });
+          inner = ber + '<path d="M104 62 C 108 54, 116 54, 120 62 L112 70 Z" fill="'+stem+'" stroke="#3d2b1a" stroke-width="1.8"/>';
+          break; }
+        default: inner = '<circle cx="110" cy="104" r="56" fill="'+c[0]+'" stroke="#3d2b1a" stroke-width="2.5"/>';
+      }
+      return '<svg viewBox="0 0 220 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+esc(f.name)+'">' +
+        '<ellipse cx="110" cy="172" rx="76" ry="9" fill="#8a6a3c" opacity=".28"/>' + inner + extra + '</svg>';
+    }
+    var ICON_EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 12 C 6 5.5, 18 5.5, 21.5 12 C 18 18.5, 6 18.5, 2.5 12 Z"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></svg>';
+    var ICON_NOSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 3 C 10 8, 8.5 12, 7 16 C 6.4 17.8, 7.6 19.5, 9.8 19.6 C 12 19.7, 13.5 18.6, 15.5 19"/><path d="M4.5 13.5 C 6.5 12, 8 12.2, 9.3 13.4 M14 13.4 C 15.3 12.2, 16.8 12, 18.8 13.5" opacity=".55"/></svg>';
+    var ICON_HAND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11.5 V5.8 a1.6 1.6 0 0 1 3.2 0 V11 M11.2 11 V4.6 a1.6 1.6 0 0 1 3.2 0 V11 M14.4 11 V5.6 a1.6 1.6 0 0 1 3.2 0 V12"/><path d="M8 11.5 L6.6 9.6 a1.7 1.7 0 0 0-2.7 2 L7 16 a7 7 0 0 0 5 4.4 h.8 A6.2 6.2 0 0 0 19 14.2 V12"/></svg>';
+    </script>
+    <script>
+    "use strict";
+    /* ============================================================
+       應用邏輯：狀態、導覽、圖鑑、清單
+       ============================================================ */
+    var state = { score:0, bestStreak:0, view:"home", cat:"全部",
+      collected:{}, gamesPlayed:0, listAdds:0,
+      daily:{ date:"", done:false, correct:false, score:0 } };
+    var shoppingList = []; /* {id, name, unit, price(每單位估價), qty, custom, bought} */
+    var soundOn = true;
+
+    function rankOf(score){ var r = RANKS[0]; RANKS.forEach(function(x){ if(score >= x.min) r = x; }); return r; }
+    function addScore(n){ state.score += n; renderStats(); }
+    function renderStats(){
+      $("#statScore").textContent = state.score;
+      $("#statRank").textContent = rankOf(state.score).name;
+      $("#statStreak").textContent = state.bestStreak;
+    }
+
+    /* ---------- 通用複製 ---------- */
+    function copyText(text, okMsg){
+      function done(){ toast(okMsg || "複製好喇"); }
+      function fallback(){
+        var ta = document.createElement("textarea"); ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); } catch(e){ toast("複製唔到，試下截圖分享"); }
+        document.body.removeChild(ta);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, fallback); }
+      else fallback();
+    }
+
+    /* ---------- 成就徽章 ---------- */
+    function collectedCount(){ return Object.keys(state.collected).length; }
+    function catCollected(cat){ return FOODS.filter(function(f){ return f.cat===cat && state.collected[f.id]; }).length; }
+    function catTotal(cat){ return FOODS.filter(function(f){ return f.cat===cat; }).length; }
+    var BADGES = [
+      { id:"first", medal:"🌱", name:"初嚐圖鑑", desc:"睇第一樣食材", test:function(){ return collectedCount() >= 1; } },
+      { id:"c10", medal:"🧺", name:"小收藏家", desc:"收藏 10 樣食材", test:function(){ return collectedCount() >= 10; } },
+      { id:"c20", medal:"🛒", name:"街市常客", desc:"收藏 20 樣食材", test:function(){ return collectedCount() >= 20; } },
+      { id:"call", medal:"👑", name:"圖鑑全集", desc:"儲齊全部 36 樣食材", test:function(){ return collectedCount() >= FOODS.length; } },
+      { id:"veg", medal:"🥬", name:"菜檔達人", desc:"儲齊蔬菜類圖鑑", test:function(){ return catCollected("蔬菜") >= catTotal("蔬菜"); } },
+      { id:"sea", medal:"🦀", name:"海鮮達人", desc:"儲齊海鮮類圖鑑", test:function(){ return catCollected("海鮮") >= catTotal("海鮮"); } },
+      { id:"mush", medal:"🍄", name:"菇菌愛好者", desc:"儲齊菇類圖鑑", test:function(){ return catCollected("菇類") >= catTotal("菇類"); } },
+      { id:"dry", medal:"🏮", name:"乾貨行家", desc:"儲齊乾貨類圖鑑", test:function(){ return catCollected("乾貨") >= catTotal("乾貨"); } },
+      { id:"streak5", medal:"🔥", name:"連對五題", desc:"遊戲入面連續答啱 5 題", test:function(){ return state.bestStreak >= 5; } },
+      { id:"score300", medal:"⭐", name:"三百分好手", desc:"王者分數達到 300 分", test:function(){ return state.score >= 300; } },
+      { id:"daily1", medal:"🗓️", name:"每日挑戰者", desc:"完成一次每日挑戰", test:function(){ return !!state.daily.done; } },
+      { id:"list5", medal:"📝", name:"採購達人", desc:"買餸清單累計加過 5 次食材", test:function(){ return state.listAdds >= 5; } }
+    ];
+    var unlockedBadges = {};
+    function checkBadges(){
+      var fresh = [];
+      BADGES.forEach(function(b){
+        if(!unlockedBadges[b.id] && b.test()){ unlockedBadges[b.id] = true; fresh.push(b); }
+      });
+      if(fresh.length){
+        toast("🏅 拎到徽章：「" + fresh[0].name + "」" + (fresh.length > 1 ? " 等 " + fresh.length + " 個" : ""));
+        confettiBurst(innerWidth/2, innerHeight*0.3, 50);
+        sndGood();
+      }
+      renderAchieve();
+      renderCollectUI();
+      return fresh;
+    }
+    function renderCollectUI(){
+      var n = collectedCount(), total = FOODS.length;
+      var sc = $("#statCollect"); if(sc) sc.textContent = n + "/" + total;
+      var cc = $("#collectCount"); if(cc) cc.textContent = n + " / " + total;
+      var cp = $("#collectProg"); if(cp) cp.style.width = (total? n/total*100 : 0) + "%";
+    }
+    function renderAchieve(){
+      var n = collectedCount(), total = FOODS.length;
+      var ac = $("#achCollectCount"); if(!ac) return;
+      ac.textContent = n + " / " + total;
+      $("#achCollectProg").style.width = (total? n/total*100 : 0) + "%";
+      var gotN = BADGES.filter(function(b){ return unlockedBadges[b.id]; }).length;
+      $("#achBadgeCount").textContent = "徽章 " + gotN + " / " + BADGES.length;
+      $("#badgeGrid").innerHTML = BADGES.map(function(b, i){
+        var got = !!unlockedBadges[b.id];
+        return '<div class="paper flat badge-card rise'+(got? " got":"")+'" style="--i:'+(i%8)+'">' +
+          '<div class="medal">'+b.medal+'</div><h3>'+b.name+'</h3><p>'+b.desc+'</p>' +
+          '<p style="font-weight:900;color:'+(got? "var(--green-d)" : "var(--ink-soft)")+'">'+(got? "✓ 已拎到" : "未解鎖")+'</p></div>';
+      }).join("");
+      $("#collectGrid").innerHTML = FOODS.map(function(f){
+        var got = !!state.collected[f.id];
+        return '<button type="button" class="paper flat collect-cell'+(got? "":" locked")+'" data-collect="'+f.id+'">' +
+          '<span class="pic">'+drawFood(f,0)+'</span>' +
+          '<span class="nm">'+(got? f.name : "？？？")+'</span>' +
+          '<span class="small muted">'+f.cat+'</span></button>';
+      }).join("");
+      $all("[data-collect]").forEach(function(b){ b.addEventListener("click", function(){ openFood(b.getAttribute("data-collect")); }); });
+      renderCollectUI();
+    }
+
+    /* ---------- 每日挑戰（日期種子：同一日人人同一題） ---------- */
+    function dailyKey(){
+      var d = new Date();
+      return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate();
+    }
+    function dailySeed(){
+      var k = dailyKey(), h = 2166136261;
+      for(var i=0;i<k.length;i++){ h ^= k.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return h >>> 0;
+    }
+    var DAILY_TYPES = ["睇貼士認餸", "認當造季節", "估價錢", "認煮法配搭"];
+    function dailyInfo(){
+      /* 伺服器版每日挑戰（/api/daily）優先，攞唔到先用本地日期種子 */
+      if(window.__serverDaily && window.__serverDaily.date === dailyKey()) return window.__serverDaily.info;
+      var seed = dailySeed();
+      return { seed:seed, food:FOODS[seed % FOODS.length], type:seed % 4, typeName:DAILY_TYPES[seed % 4] };
+    }
+    function dailyShareText(){
+      var d = state.daily;
+      return "🏆 街市揀餸王 · 每日挑戰（" + dailyKey() + "）\n" +
+        "今日題型：" + dailyInfo().typeName + "\n" +
+        "我嘅成績：" + (d.correct ? "答啱咗！" : "答錯咗") + " 得到 " + d.score + " 分\n" +
+        "總分：" + state.score + " 分 · 稱號：" + rankOf(state.score).name + "\n" +
+        "同一日人人同一題，你敢唔敢挑戰我？";
+    }
+    function renderDaily(){
+      var info = dailyInfo(), d = state.daily;
+      if(d.date !== dailyKey()){ state.daily = { date:dailyKey(), done:false, correct:false, score:0 }; d = state.daily; }
+      var chip = $("#dailyDateChip"); if(chip) chip.textContent = dailyKey();
+      var html;
+      if(d.done){
+        html = '<p class="daily-done">✓ 今日挑戰完成：'+(d.correct? "答啱咗，得到 "+d.score+" 分！" : "今日答錯咗，聽日再嚟過。")+'</p>' +
+          '<p class="small muted">同一日人人同一題，複製成績send俾朋友，睇下邊個眼力勁。</p>' +
+          '<div class="row"><button type="button" class="btn gold" data-daily-share>📋 複製成績挑戰朋友</button>' +
+          '<button type="button" class="btn" data-goto-board>🏆 睇排行榜</button>' +
+          '<span class="small muted">聽日準時再嚟，新題目等住你。</span></div>';
+      } else {
+        html = '<p>今日題型：<strong>'+info.typeName+'</strong>（20 分一題）</p>' +
+          '<p class="small muted">每日得一題，人人同一題。答完複製成績俾朋友比拼，睇下邊個係真・揀餸王。</p>' +
+          '<div class="row"><button type="button" class="btn primary" data-daily-start>開始今日挑戰 →</button></div>';
+      }
+      ["dailyCardBody","dailyHubBody"].forEach(function(id){
+        var el = document.getElementById(id); if(el) el.innerHTML = html;
+      });
+      $all("[data-daily-start]").forEach(function(b){ b.addEventListener("click", function(){ if(window.__startDaily) window.__startDaily(); }); });
+      $all("[data-daily-share]").forEach(function(b){ b.addEventListener("click", function(){ copyText(dailyShareText(), "成績複製好，send俾朋友比拼啦"); }); });
+      $all("[data-goto-board]").forEach(function(b){ b.addEventListener("click", function(){ if(window.__openBoard) window.__openBoard(); }); });
+    }
+
+    function showView(name){
+      state.view = name;
+      ["home","guide","games","game","list","achieve","board"].forEach(function(v){
+        $("#view-"+v).classList.toggle("on", v===name);
+      });
+      $all(".tab").forEach(function(t){
+        var n = t.getAttribute("data-nav");
+        t.classList.toggle("on", n===name || (name==="game" && n==="games"));
+      });
+      window.scrollTo({ top:0, behavior:"instant" in window ? "instant" : "auto" });
+      if(window.__heroSetActive) window.__heroSetActive(name==="home");
+    }
+    $all(".tab").forEach(function(t){
+      t.addEventListener("click", function(){ showView(t.getAttribute("data-nav")); blip(520,.05,"sine"); });
+    });
+
+    /* ---------- 主頁 ---------- */
+    var MODES = [
+      { key:"fresh", title:"揀餸挑戰", desc:"三揀一，喺幾樣入面揀出最新鮮嗰樣，練眼力。", food:"sea-bass", cta:"去揀餸 →" },
+      { key:"season", title:"當造季節測驗", desc:"邊樣餸啱今個月食？認季節，食得平又靚。", food:"choi-sum", cta:"去測驗 →" },
+      { key:"price", title:"價錢估算", desc:"估下街市大約賣幾錢，唔好俾人開天殺價。", food:"prawn", cta:"去估價 →" },
+      { key:"photo", title:"影相認餸", desc:"好似影相咁影低樣餸，估下佢係邊位。", food:"tomato", cta:"去認餸 →" }
+    ];
+    function modeCardsHTML(){
+      return MODES.map(function(m, i){
+        return '<button type="button" class="paper mode-card rise" style="--i:'+i+'" data-mode="'+m.key+'">' +
+          '<span class="art">'+drawFood(FOODMAP[m.food],0)+'</span>' +
+          '<h3>'+m.title+'</h3><p>'+m.desc+'</p><span class="go">'+m.cta+'</span></button>';
+      }).join("");
+    }
+    function renderHome(){
+      $("#nowMonth").textContent = nowMonth();
+      var inNow = FOODS.filter(function(f){ return inSeason(f); });
+      var shown = inNow.slice(0, 8);
+      $("#seasonRow").innerHTML = shown.map(function(f){
+        return '<button type="button" class="season-chip" data-food="'+f.id+'">'+f.name+'</button>';
+      }).join("") + (inNow.length > shown.length ?
+        '<button type="button" class="season-chip" data-goto-guide style="background:var(--gold);color:#3d2b1a">＋ 仲有 '+(inNow.length - shown.length)+' 樣當造 →</button>' : "");
+      $all("[data-goto-guide]").forEach(function(b){ b.addEventListener("click", function(){ showView("guide"); }); });
+      $("#modeGrid").innerHTML = modeCardsHTML();
+      $("#gameHubGrid").innerHTML = modeCardsHTML();
+      $("#dailyTip").textContent = TIPS[(new Date().getDate() + nowMonth()) % TIPS.length];
+      $("#rankLadder").innerHTML = RANKS.map(function(r){
+        var got = state.score >= r.min;
+        return '<span class="chip" style="'+(got? "background:var(--gold);color:#3d2b1a" : "opacity:.65")+'">'+r.name+' · '+r.min+' 分</span>';
+      }).join(" ");
+      $all("[data-food]").forEach(function(b){ b.addEventListener("click", function(){ openFood(b.getAttribute("data-food")); }); });
+      $all("[data-mode]").forEach(function(b){ b.addEventListener("click", function(){ startGame(b.getAttribute("data-mode")); }); });
+      renderStats();
+      renderDaily();
+      renderCollectUI();
+    }
+
+    /* ---------- 圖鑑 ---------- */
+    function renderGuide(){
+      $("#catBar").innerHTML = CATS.map(function(c){
+        return '<button type="button" class="cat-btn'+(state.cat===c?" on":"")+'" data-cat="'+c+'">'+c+'</button>';
+      }).join("");
+      $all("[data-cat]").forEach(function(b){ b.addEventListener("click", function(){ state.cat = b.getAttribute("data-cat"); renderGuide(); }); });
+      var list = FOODS.filter(function(f){ return state.cat==="全部" || f.cat===state.cat; });
+      $("#foodGrid").innerHTML = list.map(function(f, i){
+        var on = inSeason(f);
+        return '<button type="button" class="paper food-card rise" style="--i:'+(i%8)+'" data-open="'+f.id+'">' +
+          '<span class="pic" style="display:block">'+drawFood(f,0)+'</span>' +
+          '<h3>'+f.name+' <span class="season-dot'+(on?"":" off")+'">'+(on? "當造" : "非當造")+'</span>'+(state.collected[f.id]? ' <span class="got-tag">✓ 已收藏</span>' : '')+'</h3>' +
+          '<span class="meta" style="display:block">'+f.cat+' · 參考價 '+money(f.price[0])+"–"+money(f.price[1])+" / "+f.unit+'<br>當造：'+seasonText(f)+'</span></button>';
+      }).join("");
+      $all("[data-open]").forEach(function(b){ b.addEventListener("click", function(){ openFood(b.getAttribute("data-open")); }); });
+    }
+
+    function openFood(id){
+      var f = FOODMAP[id]; if(!f) return;
+      var isNew = !state.collected[f.id];
+      state.collected[f.id] = true;
+      var m = nowMonth();
+      var months = MONTHS.map(function(lbl, i){
+        var mm = i+1;
+        return '<span class="'+(f.season.indexOf(mm)>=0?"in":"")+(mm===m?" now":"")+'">'+lbl+'</span>';
+      }).join("");
+      $("#sheetBody").innerHTML =
+        '<div class="pic">'+drawFood(f,0)+'</div>' +
+        '<div class="sheet-head"><h2 class="hand">'+f.name+'</h2>' +
+        '<span class="season-dot'+(inSeason(f)?"":" off")+'" style="margin-top:8px">'+(inSeason(f)? "今期當造" : "而家非當造")+'</span>' +
+        '<button type="button" class="x-btn" id="sheetX" aria-label="關閉">✕</button></div>' +
+        '<p class="muted" style="margin:2px 0 0">'+f.cat+' · '+f.seasonNote+'</p>' +
+        '<div class="sense-grid">' +
+          '<div class="paper flat sense look"><h3>'+ICON_EYE+'點睇</h3><p>'+f.look+'</p></div>' +
+          '<div class="paper flat sense smell"><h3>'+ICON_NOSE+'點聞</h3><p>'+f.smell+'</p></div>' +
+          '<div class="paper flat sense touch"><h3>'+ICON_HAND+'點摸</h3><p>'+f.touch+'</p></div>' +
+        '</div>' +
+        '<div class="bad-box"><h3>⚠ 唔新鮮嘅警號</h3><ul>'+ f.bad.map(function(b){ return "<li>"+b+"</li>"; }).join("") +'</ul></div>' +
+        '<h3 class="hand" style="margin-top:16px;font-size:1.12rem">當造月份</h3><div class="months">'+months+'</div>' +
+        '<p class="small muted" style="margin:6px 0 0">金框係今個月（'+m+'月）。</p>' +
+        '<div class="price-line"><span class="chip">參考價 '+money(f.price[0])+"–"+money(f.price[1])+" / "+f.unit+'</span>' +
+        '<span class="small muted">街市價日日唔同，呢個係一般範圍，買之前望多兩檔格下價。</span></div>' +
+        (COOK[f.id] ? '<div class="cook-box"><h3>🍳 煮法建議</h3><p><strong>點煮：</strong>'+COOK[f.id].cook+'</p><p><strong>招牌餸：</strong>'+COOK[f.id].dish+'</p><p><strong>配咩餸：</strong>'+COOK[f.id].pair+'</p></div>' : "") +
+        '<div class="bad-box" style="border-color:var(--gold-d);margin-top:14px"><h3 style="color:var(--gold-d)">保存貼士</h3><p style="margin:0;line-height:1.65;font-size:.93rem">'+f.keep+'</p></div>' +
+        '<div class="sheet-actions"><button type="button" class="btn primary" id="sheetAdd">＋ 加入買餸清單</button>' +
+        '<button type="button" class="btn" id="sheetClose2">睇完，關閉</button>' +
+        '<button type="button" class="btn ghost" id="sheetReport">⚑ 資料有錯？報錯</button></div>';
+      $("#sheetWrap").classList.add("on");
+      document.body.style.overflow = "hidden";
+      function close(){ $("#sheetWrap").classList.remove("on"); document.body.style.overflow = ""; }
+      $("#sheetX").addEventListener("click", close);
+      $("#sheetClose2").addEventListener("click", close);
+      $("#sheetBg").onclick = close;
+      $("#sheetAdd").addEventListener("click", function(){ addToList(f); close(); toast("已加「"+f.name+"」入清單"); });
+      $("#sheetReport").addEventListener("click", function(){ close(); if(window.__openReport) window.__openReport(f.name); });
+      renderGuide();
+      renderAchieve();
+      if(isNew){ checkBadges(); }
+    }
+
+    /* ---------- 買餸清單 ---------- */
+    function addToList(f, qty){
+      state.listAdds++;
+      var ex = null;
+      shoppingList.forEach(function(it){ if(it.id===f.id && !it.custom) ex = it; });
+      if(ex){ ex.qty += (qty||1); }
+      else shoppingList.push({ id:f.id, name:f.name, unit:f.unit, price:midPrice(f), qty:qty||1, custom:false, bought:false });
+      renderList();
+      checkBadges();
+    }
+    function renderList(){
+      $("#quickAdd").innerHTML = FOODS.map(function(f){
+        return '<button type="button" class="season-chip" data-add="'+f.id+'">＋ '+f.name+'</button>';
+      }).join("");
+      $all("[data-add]").forEach(function(b){ b.addEventListener("click", function(){ addToList(FOODMAP[b.getAttribute("data-add")]); toast("加咗「"+FOODMAP[b.getAttribute("data-add")].name+"」"); }); });
+      var box = $("#listItems");
+      if(!shoppingList.length){
+        box.innerHTML = '<div class="paper empty-note">清單仲係空嘅。<br>喺上面撳餸名快手加，或者去圖鑑逐樣揀。</div>';
+      } else {
+        var sorted = shoppingList.slice().sort(function(a,b){ return (a.bought?1:0)-(b.bought?1:0); });
+        box.innerHTML = sorted.map(function(it){
+          var idx = shoppingList.indexOf(it);
+          return '<div class="paper flat li-row'+(it.bought?" bought":"")+'" data-row="'+idx+'">' +
+            '<span class="li-check" aria-hidden="true">✓</span>' +
+            '<span class="nm">'+esc(it.name)+'<small>估價 '+money(it.price)+' / '+it.unit+(it.custom? "（自訂，未計價）":"")+'</small></span>' +
+            '<span class="qty"><button type="button" data-q="-1" data-i="'+idx+'" aria-label="減少">−</button><span class="v">'+it.qty+' '+it.unit+'</span><button type="button" data-q="1" data-i="'+idx+'" aria-label="增加">＋</button></span>' +
+            '<button type="button" class="del-btn" data-del="'+idx+'" aria-label="刪除">✕</button></div>';
+        }).join("");
+        $all("[data-q]").forEach(function(b){ b.addEventListener("click", function(ev){
+          ev.stopPropagation();
+          var it = shoppingList[+b.getAttribute("data-i")];
+          it.qty += (+b.getAttribute("data-q"));
+          if(it.qty <= 0) shoppingList.splice(shoppingList.indexOf(it),1);
+          renderList();
+        }); });
+        $all("[data-del]").forEach(function(b){ b.addEventListener("click", function(ev){
+          ev.stopPropagation(); shoppingList.splice(+b.getAttribute("data-del"),1); renderList();
+        }); });
+        $all("[data-row]").forEach(function(r){ r.addEventListener("click", function(){
+          var it = shoppingList[+r.getAttribute("data-row")]; it.bought = !it.bought;
+          if(it.bought) blip(660,.06,"sine");
+          renderList();
+        }); });
+      }
+      var total = shoppingList.reduce(function(s,it){ return s + (it.custom? 0 : it.price*it.qty); }, 0);
+      $("#listTotal").textContent = money(total);
+      var unbought = shoppingList.filter(function(it){ return !it.bought; }).length;
+      var bdg = $("#listBdg"); bdg.textContent = shoppingList.length; bdg.classList.toggle("on", shoppingList.length>0);
+      $("#copyList").disabled = !shoppingList.length;
+    }
+    $("#customAdd").addEventListener("click", function(){
+      var v = $("#customName").value.trim(); if(!v){ toast("打個餸名先啦"); return; }
+      shoppingList.push({ id:"custom-"+Date.now(), name:v, unit:"份", price:0, qty:1, custom:true, bought:false });
+      $("#customName").value = ""; renderList(); toast("加咗「"+v+"」");
+    });
+    $("#customName").addEventListener("keydown", function(e){ if(e.key==="Enter") $("#customAdd").click(); });
+    $("#clearList").addEventListener("click", function(){
+      if(!shoppingList.length) return;
+      shoppingList = []; renderList(); toast("清單清晒");
+    });
+    $("#copyList").addEventListener("click", function(){
+      if(!shoppingList.length) return;
+      var lines = shoppingList.map(function(it){ return (it.bought? "✓ " : "・ ") + it.name + " × " + it.qty + " " + it.unit; });
+      var total = shoppingList.reduce(function(s,it){ return s + (it.custom?0:it.price*it.qty); }, 0);
+      var text = "🛒 買餸清單\n" + lines.join("\n") + "\n預算大約：" + money(total);
+      function done(){ toast("清單複製好，貼去邊都得"); }
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, function(){ fallback(); }); }
+      else fallback();
+      function fallback(){
+        var ta = document.createElement("textarea"); ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); } catch(e){ toast("複製唔到，試下長按清單影相"); }
+        document.body.removeChild(ta);
+      }
+    });
+
+    /* ---------- 紙屑慶祝（canvas 紙碎） ---------- */
+    var confettiCtx = null, confettiParts = [], confettiRun = false;
+    function confettiBurst(x, y, n){
+      var cv = $("#confetti"); cv.width = innerWidth; cv.height = innerHeight;
+      confettiCtx = cv.getContext("2d");
+      var colors = ["#cf4a2c","#e9a13b","#6da34a","#4e7a3a","#2e7d74","#f2d7b5"];
+      for(var i=0;i<(n||36);i++){
+        var a = Math.random()*Math.PI*2, sp = 2.5+Math.random()*5.5;
+        confettiParts.push({ x:x, y:y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp-3.2, w:5+Math.random()*6, h:3+Math.random()*5,
+          rot:Math.random()*Math.PI, vr:(Math.random()-.5)*.3, color:colors[i%colors.length], life:1 });
+      }
+      if(!confettiRun){ confettiRun = true; requestAnimationFrame(confettiTick); }
+    }
+    function confettiTick(){
+      var cv = $("#confetti");
+      confettiCtx.clearRect(0,0,cv.width,cv.height);
+      confettiParts = confettiParts.filter(function(p){ return p.life > 0; });
+      confettiParts.forEach(function(p){
+        p.x += p.vx; p.y += p.vy; p.vy += .16; p.vx *= .985; p.rot += p.vr; p.life -= .011;
+        confettiCtx.save(); confettiCtx.translate(p.x,p.y); confettiCtx.rotate(p.rot);
+        confettiCtx.globalAlpha = Math.max(0, Math.min(1, p.life));
+        confettiCtx.fillStyle = p.color; confettiCtx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+        confettiCtx.restore();
+      });
+      if(confettiParts.length){ requestAnimationFrame(confettiTick); }
+      else { confettiRun = false; confettiCtx.clearRect(0,0,cv.width,cv.height); }
+    }
+
+    /* ---------- 簡單音效（WebAudio 紙感小聲） ---------- */
+    var AC = null;
+    function blip(freq, dur, type){
+      if(!soundOn) return;
+      try{
+        if(!AC) AC = new (window.AudioContext||window.webkitAudioContext)();
+        if(AC.state === "suspended") AC.resume();
+        var o = AC.createOscillator(), g = AC.createGain();
+        o.type = type||"sine"; o.frequency.value = freq;
+        g.gain.setValueAtTime(.08, AC.currentTime);
+        g.gain.exponentialRampToValueAtTime(.001, AC.currentTime + (dur||.08));
+        o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime + (dur||.08));
+      }catch(e){}
+    }
+    function sndGood(){ blip(660,.09,"sine"); setTimeout(function(){ blip(880,.12,"sine"); }, 70); }
+    function sndBad(){ blip(180,.16,"square"); }
+    $("#soundBtn").addEventListener("click", function(){
+      soundOn = !soundOn; this.textContent = soundOn? "🔊 音效" : "🔇 靜音";
+      if(soundOn) blip(660,.06,"sine");
+    });
+    </script>
+    <script>
+    "use strict";
+    /* ============================================================
+       遊戲引擎：四種玩法，共用回合／計分／回饋
+       ============================================================ */
+    var GAME_TITLES = { fresh:"揀餸挑戰", season:"當造季節測驗", price:"價錢估算", photo:"影相認餸", daily:"每日挑戰" };
+    var game = null;
+    var ROUNDS = 8;
+
+    function startGame(key){
+      game = { key:key, round:0, score:0, streak:0, lock:false, total:ROUNDS };
+      $("#gameTitle").textContent = GAME_TITLES[key];
+      showView("game");
+      nextRound();
+    }
+    function startDaily(){
+      var info = dailyInfo();
+      game = { key:"daily", round:0, score:0, streak:0, lock:false, total:1, info:info };
+      $("#gameTitle").textContent = "每日挑戰 · " + info.typeName;
+      showView("game");
+      nextRound();
+    }
+    window.__startDaily = startDaily;
+    $("#gameBack").addEventListener("click", function(){ game = null; showView("games"); });
+
+    function scorebarHTML(){
+      if(!game) return "";
+      return '<span class="chip">第 '+Math.min(game.round, game.total||ROUNDS)+' / '+(game.total||ROUNDS)+' 題</span>' +
+             '<span class="chip">今局分數 '+game.score+'</span>' +
+             '<span class="chip">連對 ×'+game.streak+'</span>' +
+             '<span class="chip">總分 '+state.score+'</span>';
+    }
+    function nextRound(){
+      if(!game) return;
+      game.round++; game.lock = false;
+      var total = game.total || ROUNDS;
+      $("#gameScorebar").innerHTML = scorebarHTML();
+      $("#gameProg").style.width = ((game.round-1)/total*100) + "%";
+      if(game.round > total) return gameResult();
+      if(game.key==="fresh") qFresh();
+      else if(game.key==="season") qSeason();
+      else if(game.key==="price") qPrice();
+      else if(game.key==="daily") qDaily();
+      else qPhoto();
+    }
+    function answer(ok, pts, explainHTML, btnEl){
+      if(!game || game.lock) return;
+      game.lock = true;
+      if(ok){
+        game.streak++; game.score += pts; addScore(pts);
+        state.bestStreak = Math.max(state.bestStreak, game.streak);
+        sndGood();
+        var r = (btnEl||document.body).getBoundingClientRect();
+        confettiBurst(r.left + r.width/2, r.top + r.height/2, 30);
+      } else { game.streak = 0; sndBad(); }
+      renderStats();
+      checkBadges();
+      $("#gameScorebar").innerHTML = scorebarHTML();
+      var fb = $("#feedback");
+      fb.className = "paper feedback on";
+      fb.innerHTML = '<h3 class="hand">'+(ok? "✅ 揀啱咗！ +"+pts+" 分" : "❌ 唔係呢樣")+'</h3><p>'+explainHTML+'</p>' +
+        '<div class="row"><button type="button" class="btn primary" id="fbNext">'+(game.round>=(game.total||ROUNDS)? "睇結果" : "下一題 →")+'</button></div>';
+      $("#fbNext").addEventListener("click", nextRound);
+      fb.scrollIntoView({ behavior:"smooth", block:"nearest" });
+    }
+    function gameResult(){
+      $("#gameProg").style.width = "100%";
+      $("#gameScorebar").innerHTML = scorebarHTML();
+      state.gamesPlayed++;
+      var isDaily = game.key === "daily";
+      if(isDaily && !state.daily.done){
+        state.daily.done = true;
+        state.daily.correct = game.score > 0;
+        state.daily.score = game.score;
+        state.daily.date = dailyKey();
+        if(window.__onDailyComplete) window.__onDailyComplete(game.score);
+      }
+      var max = isDaily ? 20 : ROUNDS * 15;
+      var pct = game.score / max;
+      var msg = isDaily ? (game.score > 0 ? "今日挑戰成功！複製成績send俾朋友，睇下邊個夠你眼利。" : "今日呢題答錯咗，唔緊要——複製成績叫朋友嚟挑戰，聽日再嚟過。") :
+                pct >= .85 ? "犀利！你已經係揀餸王級數，檔主都唔敢搵你笨。" :
+                pct >= .6 ? "唔錯唔錯，眼力有進步，繼續練就升呢。" :
+                pct >= .35 ? "有潛質！睇多啲圖鑑嘅睇聞摸貼士再嚟過。" : "唔緊要，邊個唔係由俾人搵笨開始？去圖鑑溫下書先。";
+      $("#gameBody").innerHTML =
+        '<div class="paper result-card pop"><div class="stamp hand" style="color:var(--red);font-size:1.05rem">完成</div>' +
+        '<div class="big" style="margin-top:12px">今局得到 '+game.score+' 分</div>' +
+        '<p class="muted" style="line-height:1.7;margin:10px 0 0">'+msg+'</p>' +
+        '<p style="margin:8px 0 0">你嘅總分：<strong>'+state.score+'</strong> · 稱號：<strong class="rank-name">'+rankOf(state.score).name+'</strong></p>' +
+        '<div class="row" style="display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap">' +
+        (isDaily ? '<button type="button" class="btn gold" id="resShare">📋 複製成績挑戰朋友</button>' : '<button type="button" class="btn primary" id="resAgain">再玩一次</button>') +
+        '<button type="button" class="btn" id="resHub">返擂台</button>' +
+        '<button type="button" class="btn gold" id="resGuide">去圖鑑溫書</button></div></div>';
+      confettiBurst(innerWidth/2, innerHeight*0.35, 70);
+      sndGood();
+      var key = game.key;
+      var againBtn = $("#resAgain");
+      if(againBtn) againBtn.addEventListener("click", function(){ startGame(key); });
+      var shareBtn = $("#resShare");
+      if(shareBtn) shareBtn.addEventListener("click", function(){ copyText(dailyShareText(), "成績複製好，send俾朋友比拼啦"); });
+      $("#resHub").addEventListener("click", function(){ game=null; showView("games"); });
+      $("#resGuide").addEventListener("click", function(){ game=null; showView("guide"); });
+      checkBadges();
+      renderHome();
+    }
+    function qShell(qText, qSub, bodyHTML){
+      $("#gameBody").innerHTML =
+        '<div class="paper q-card pop"><div class="q-text">'+qText+'</div>' +
+        (qSub? '<div class="q-sub">'+qSub+'</div>' : "") + bodyHTML + '</div>' +
+        '<div class="paper feedback" id="feedback"></div>';
+    }
+    function optButtons(opts, onPick){
+      return '<div class="opt-grid">' + opts.map(function(o, i){
+        return '<button type="button" class="paper flat opt" data-opt="'+i+'"><span class="k">'+String.fromCharCode(65+i)+'</span><span>'+o.label+'</span></button>';
+      }).join("") + '</div>';
+    }
+    function wireOpts(correctIdx, explainFn, pts){
+      $all("[data-opt]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var i = +b.getAttribute("data-opt"), ok = i === correctIdx;
+          $all("[data-opt]").forEach(function(x, xi){
+            x.disabled = true;
+            if(xi === correctIdx) x.classList.add("right");
+            else if(xi === i) x.classList.add("wrong");
+            else x.classList.add("dim");
+          });
+          answer(ok, ok? pts : 0, explainFn(i), b);
+        });
+      });
+    }
+
+    /* ----- 玩法一：揀餸挑戰 ----- */
+    var FRESH_CLUES = {
+      leafy:["葉色邊度出事","莖口切口變色"],
+      fish:["望下對眼同魚鰓","魚身光澤唔同"],
+      shrimp:["蝦頭有冇變黑","殼身光澤唔同"],
+      crab:["蟹蓋色澤暗咗","成隻望落冇神"],
+      clam:["殼口開合有分別","殼色暗啞咗"],
+      egg:["蛋殼有裂紋","殼面光澤唔同"]
+    };
+    function qFresh(){
+      var f = pick(FOODS);
+      var levels = shuffle([0,1,2]);
+      var correct = levels.indexOf(0);
+      var tags = ["甲檔","乙檔","丙檔"];
+      var body = '<div class="spec-grid">' + levels.map(function(lv, i){
+        return '<button type="button" class="paper flat spec" data-spec="'+i+'"><span class="pic" style="display:block">'+drawFood(f, lv)+'</span><span class="tag">'+tags[i]+' · '+f.name+'</span></button>';
+      }).join("") + '</div>';
+      qShell("邊一檔嘅「"+f.name+"」最新鮮？", "用圖鑑學過嘅眼力：睇色澤、睇形態，揀最精神嗰檔。", body);
+      $all("[data-spec]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var i = +b.getAttribute("data-spec"), ok = i === correct;
+          $all("[data-spec]").forEach(function(x, xi){
+            x.disabled = true;
+            if(xi === correct) x.classList.add("right");
+            else if(xi === i) x.classList.add("wrong");
+            else x.classList.add("dim");
+          });
+          var ex = ok ? "你揀中咗最左精神嗰檔——" : "最新鮮係「"+tags[correct]+"」嗰檔。";
+          ex += "<strong>點睇：</strong>"+f.look+"<br><strong>唔新鮮警號：</strong>"+f.bad[0]+"。";
+          answer(ok, ok? 10 + Math.min(game.streak,5) : 0, ex, b);
+        });
+      });
+    }
+
+    /* ----- 玩法二：當造季節測驗 ----- */
+    function qSeason(){
+      if(Math.random() < 0.5){
+        /* 問月份：邊樣最當造 */
+        var m = 1 + rnd(12);
+        var inF = FOODS.filter(function(f){ return f.season.length < 12 && inSeason(f, m); });
+        var outF = FOODS.filter(function(f){ return f.season.length < 12 && !inSeason(f, m); });
+        if(!inF.length || outF.length < 3){ return qSeason(); }
+        var correctFood = pick(inF);
+        var opts = shuffle([correctFood].concat(shuffle(outF).slice(0,3)));
+        var ci = opts.indexOf(correctFood);
+        var body = optButtons(opts.map(function(f){ return { label:f.name }; }));
+        qShell(MONTHS[m-1]+"去街市，邊樣最當造？", "當造 = 啱季節，又平又靚。", body);
+        wireOpts(ci, function(){
+          return "「"+correctFood.name+"」嘅當造期係 "+seasonText(correctFood)+"，"+MONTHS[m-1]+"啱啱好當造。" +
+                 "其餘嗰啲呢個月唔係佢哋嘅季節，多數靠入口或者溫室種，貴又冇咁好食。";
+        }, 10 + Math.min(game.streak,5));
+      } else {
+        /* 問食材：邊段時間當造 */
+        var cand = FOODS.filter(function(f){ return f.season.length >= 2 && f.season.length <= 8; });
+        var f = pick(cand);
+        var right = seasonText(f);
+        var wrongs = shuffle(FOODS.filter(function(x){ return x!==f && x.season.length<12; }).map(seasonText))
+          .filter(function(t){ return t !== right; }).slice(0,3);
+        while(wrongs.length < 3) wrongs.push("全年都係最靚");
+        var opts = shuffle([right].concat(wrongs));
+        var ci = opts.indexOf(right);
+        var body = '<div style="max-width:280px;margin:14px auto 0" class="paper flat"><span style="display:block" class="pic">'+drawFood(f,0)+'</span></div>' + optButtons(opts.map(function(t){ return { label:t }; }));
+        qShell("「"+f.name+"」邊段時間最當造？", f.seasonNote, body);
+        wireOpts(ci, function(){
+          return "「"+f.name+"」當造期係 "+right+"。"+f.seasonNote+" 記住當造先買，平靚正。";
+        }, 10 + Math.min(game.streak,5));
+      }
+    }
+
+    /* ----- 玩法三：價錢估算 ----- */
+    function qPrice(){
+      var f = pick(FOODS);
+      var qty = f.unit==="隻" && f.id==="chicken" ? 1 : (f.unit==="個"||f.unit==="件"||f.unit==="隻") ? 2 + rnd(3) : 1 + rnd(2);
+      var trueTotal = midPrice(f) * qty;
+      var factors = shuffle([0.55, 0.8, 1, 1.45]);
+      var opts = factors.map(function(k){ return Math.max(1, Math.round(trueTotal * k)); });
+      /* 去重 */
+      for(var i=1;i<opts.length;i++){ while(opts.indexOf(opts[i]) !== i) opts[i] += 2; }
+      var ci = factors.indexOf(1);
+      var body = '<div style="max-width:280px;margin:14px auto 0" class="paper flat"><span style="display:block" class="pic">'+drawFood(f,0)+'</span></div>' +
+        optButtons(opts.map(function(p){ return { label: money(p) }; }));
+      qShell("買 "+qty+" "+f.unit+"「"+f.name+"」，大約要幾錢？", "參考街市一般價錢範圍估下，估中範圍就啱。", body);
+      wireOpts(ci, function(i){
+        return "「"+f.name+"」參考價係 "+money(f.price[0])+"–"+money(f.price[1])+" / "+f.unit+"，買 "+qty+" "+f.unit+"大約 "+money(f.price[0]*qty)+"–"+money(f.price[1]*qty)+"。" +
+               "出街市之前心中有個價，就唔怕俾人開天殺價。";
+      }, 10 + Math.min(game.streak,5));
+    }
+
+    /* ----- 玩法四：影相認餸 ----- */
+    function qPhoto(){
+      var f = pick(FOODS);
+      var others = shuffle(FOODS.filter(function(x){ return x.id !== f.id; })).slice(0,3);
+      var opts = shuffle([f].concat(others));
+      var ci = opts.indexOf(f);
+      var zoom = 1.5 + Math.random()*0.9;
+      var tx = (Math.random()*36-18).toFixed(0), ty = (Math.random()*26-13).toFixed(0);
+      var photo = '<div class="paper photo-frame"><div class="pic"><div style="transform:scale('+zoom+') translate('+tx+'px,'+ty+'px)">'+drawFood(f,0)+'</div></div>' +
+        '<div class="cap">📷 街市隨影 · 估下係咩餸</div></div>';
+      var body = photo + optButtons(opts.map(function(x){ return { label:x.name }; }));
+      qShell("影相認餸：相入面係邊樣餸？", "放大咗嚟影，要認真睇清楚啲紋理同形狀。", body);
+      wireOpts(ci, function(){
+        return "係「"+f.name+"」！認餸小貼士："+f.look;
+      }, 10 + Math.min(game.streak,5));
+    }
+
+    /* ----- 每日挑戰：日期種子題目（人人同題） ----- */
+    function seededRng(seed){
+      var s = seed >>> 0;
+      return function(){
+        s = (s + 0x6D2B79F5) >>> 0;
+        var t = s;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    function shuffleR(a, rng){
+      a = a.slice();
+      for(var i=a.length-1;i>0;i--){ var j = Math.floor(rng()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; }
+      return a;
+    }
+    function qDaily(){
+      var info = game.info || dailyInfo();
+      var rng = seededRng(info.seed);
+      var f = info.food;
+      if(info.type === 0){
+        var pool = FOODS.filter(function(x){ return x.id !== f.id && x.cat === f.cat; });
+        var others = shuffleR(pool, rng);
+        if(others.length < 3) others = others.concat(shuffleR(FOODS.filter(function(x){ return x.id !== f.id && x.cat !== f.cat; }), rng));
+        var opts0 = shuffleR([f].concat(others.slice(0,3)), rng);
+        var ci0 = opts0.indexOf(f);
+        var body0 = '<div style="max-width:280px;margin:14px auto 0" class="paper flat"><span style="display:block" class="pic">'+drawFood(f,0)+'</span></div>' + optButtons(opts0.map(function(x){ return { label:x.name }; }));
+        qShell("每日挑戰：以下揀餸貼士係講邊樣餸？", "貼士：「"+f.look+"」", body0);
+        wireOpts(ci0, function(){
+          return "答案係「"+f.name+"」。記住佢嘅新鮮警號："+f.bad[0]+"。";
+        }, 20);
+      } else if(info.type === 1){
+        var m = 1 + Math.floor(rng()*12);
+        var inF = FOODS.filter(function(x){ return x.season.length < 12 && inSeason(x, m); });
+        var outF = FOODS.filter(function(x){ return x.season.length < 12 && !inSeason(x, m); });
+        if(!inF.length || outF.length < 3){ m = nowMonth(); inF = FOODS.filter(function(x){ return x.season.length < 12 && inSeason(x, m); }); outF = FOODS.filter(function(x){ return x.season.length < 12 && !inSeason(x, m); }); }
+        var correctFood = inF[Math.floor(rng()*inF.length)];
+        var opts1 = shuffleR([correctFood].concat(shuffleR(outF, rng).slice(0,3)), rng);
+        var ci1 = opts1.indexOf(correctFood);
+        var body1 = optButtons(opts1.map(function(x){ return { label:x.name }; }));
+        qShell("每日挑戰："+MONTHS[m-1]+"去街市，邊樣最當造？", "全港今日都係呢一題，同朋友比下邊個啱。", body1);
+        wireOpts(ci1, function(){
+          return "「"+correctFood.name+"」當造期係 "+seasonText(correctFood)+"，"+MONTHS[m-1]+"啱晒季節。";
+        }, 20);
+      } else if(info.type === 2){
+        var qty = (f.unit==="個"||f.unit==="件"||f.unit==="隻") ? 2 + Math.floor(rng()*3) : 1 + Math.floor(rng()*2);
+        var trueTotal = midPrice(f) * qty;
+        var factors = shuffleR([0.55, 0.8, 1, 1.45], rng);
+        var opts2 = factors.map(function(k){ return Math.max(1, Math.round(trueTotal * k)); });
+        for(var i=1;i<opts2.length;i++){ while(opts2.indexOf(opts2[i]) !== i) opts2[i] += 2; }
+        var ci2 = factors.indexOf(1);
+        var body2 = '<div style="max-width:280px;margin:14px auto 0" class="paper flat"><span style="display:block" class="pic">'+drawFood(f,0)+'</span></div>' + optButtons(opts2.map(function(p){ return { label: money(p) }; }));
+        qShell("每日挑戰：買 "+qty+" "+f.unit+"「"+f.name+"」，大約要幾錢？", "用圖鑑參考價估下。", body2);
+        wireOpts(ci2, function(){
+          return "「"+f.name+"」參考價 "+money(f.price[0])+"–"+money(f.price[1])+" / "+f.unit+"，買 "+qty+" "+f.unit+"大約 "+money(f.price[0]*qty)+"–"+money(f.price[1]*qty)+"。";
+        }, 20);
+      } else {
+        var ck = COOK[f.id];
+        var others3 = shuffleR(FOODS.filter(function(x){ return x.id !== f.id && COOK[x.id]; }), rng).slice(0,3);
+        var dishes = shuffleR([ck.dish].concat(others3.map(function(x){ return COOK[x.id].dish; })), rng);
+        var ci3 = dishes.indexOf(ck.dish);
+        var body3 = '<div style="max-width:280px;margin:14px auto 0" class="paper flat"><span style="display:block" class="pic">'+drawFood(f,0)+'</span></div>' + optButtons(dishes.map(function(t){ return { label:t }; }));
+        qShell("每日挑戰：「"+f.name+"」最啱煮邊味餸？", "提示："+ck.pair, body3);
+        wireOpts(ci3, function(){
+          return "「"+f.name+"」招牌煮法係「"+ck.dish+"」。"+ck.cook;
+        }, 20);
+      }
+    }
+
+    /* ---------- 初始化 ---------- */
+    renderHome();
+    renderGuide();
+    renderList();
+    renderAchieve();
+    showView("home");
+    </script>
+    <script>
+    "use strict";
+    /* ============================================================
+       網上功能（GitHub＋Vercel 連接規格，唔好改端點同欄位）
+       - GET  /api/stats       → {players, completions}
+       - GET  /api/leaderboard → {entries:[{name, score, date}], total}
+       - POST /api/leaderboard ← {name, score, date}
+       - POST /api/report      ← {type, note, food}，type：錯價錢／錯季節／錯煮法／其他
+       - GET  /api/daily       → 今日每日挑戰；攞唔到就用本地日期種子嗰題
+       所有連線 4 秒逾時，失敗即用本地後備，唔會令遊戲停低。
+       ============================================================ */
+    var API_TIMEOUT = 4000;
+    function apiFetch(path, opts){
+      opts = opts || {};
+      var ctrl = ("AbortController" in window) ? new AbortController() : null;
+      var timer = null;
+      if(ctrl){ opts.signal = ctrl.signal; timer = setTimeout(function(){ ctrl.abort(); }, API_TIMEOUT); }
+      function done(){ if(timer) clearTimeout(timer); }
+      return fetch(path, opts).then(function(r){
+        done();
+        if(!r.ok) throw new Error("http " + r.status);
+        return r.text();
+      }).then(function(t){
+        try { return JSON.parse(t); } catch(e){ return {}; }
+      }, function(e){ done(); throw e; });
+    }
+
+    /* ---------- 玩家名字：第一次問，之後記住 ---------- */
+    var NAME_KEY = "jie-shi-jian-song-wang-name";
+    var playerName = "";
+    try { playerName = localStorage.getItem(NAME_KEY) || ""; } catch(e){ playerName = ""; }
+    var pendingUpload = null;
+    function renderNameChips(){
+      ["playerNameChip","playerNameChip2"].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.textContent = playerName || "未設定";
+      });
+    }
+    function savePlayerName(n){
+      playerName = n;
+      try { localStorage.setItem(NAME_KEY, n); } catch(e){}
+      renderNameChips();
+    }
+    function openNameModal(afterScore){
+      pendingUpload = (typeof afterScore === "number") ? afterScore : null;
+      var inp = $("#nameInput");
+      inp.value = playerName || "";
+      $("#nameModal").classList.add("on");
+      document.body.style.overflow = "hidden";
+      setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 80);
+    }
+    function closeNameModal(){
+      $("#nameModal").classList.remove("on");
+      document.body.style.overflow = "";
+    }
+    $("#nameSave").addEventListener("click", function(){
+      var v = $("#nameInput").value.trim();
+      if(!v){ toast("打個名先啦"); return; }
+      savePlayerName(v);
+      closeNameModal();
+      toast("記住你個名喇：" + v);
+      if(pendingUpload !== null){ var s = pendingUpload; pendingUpload = null; uploadDailyScore(s); }
+    });
+    $("#nameInput").addEventListener("keydown", function(e){ if(e.key === "Enter") $("#nameSave").click(); });
+    $all("[data-close-name]").forEach(function(b){ b.addEventListener("click", function(){ pendingUpload = null; closeNameModal(); }); });
+    ["setNameBtn","setNameBtn2"].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) el.addEventListener("click", function(){ openNameModal(); });
+    });
+
+    /* ---------- 主頁玩法統計 ---------- */
+    function loadStats(){
+      var line = $("#statsLine");
+      if(!line) return;
+      apiFetch("/api/stats").then(function(d){
+        if(d && typeof d.players === "number" && typeof d.completions === "number"){
+          line.innerHTML = "已經有 <strong>" + d.players + "</strong> 位玩家玩過，一共完成咗 <strong>" + d.completions + "</strong> 次遊戲。";
+        } else {
+          line.textContent = "統計暫時連唔到線，唔影響玩遊戲。";
+        }
+      }).catch(function(){
+        line.textContent = "統計暫時連唔到線，唔影響玩遊戲。";
+      });
+    }
+
+    /* ---------- 全球排行榜 ---------- */
+    function openBoard(){
+      if(!playerName) openNameModal();
+      showView("board");
+      loadBoard();
+    }
+    window.__openBoard = openBoard;
+    function loadBoard(){
+      var box = $("#boardBody");
+      box.innerHTML = '<div class="paper empty-note">排行榜載入中…</div>';
+      apiFetch("/api/leaderboard").then(function(d){
+        if(!d || !Array.isArray(d.entries)) throw new Error("bad format");
+        var entries = d.entries.slice(0, 50);
+        if(!entries.length){
+          box.innerHTML = '<div class="paper empty-note">暫時未有人上榜。<br>完成今日每日挑戰，你就係第一個！</div>';
+          return;
+        }
+        var total = (d && typeof d.total === "number") ? d.total : entries.length;
+        var html = '<p class="small muted" style="margin:4px 0 0">一共有 ' + total + ' 位玩家上過榜，而家顯示頭 ' + entries.length + ' 名。</p><div class="board-list">';
+        entries.forEach(function(e, i){
+          var me = !!playerName && e.name === playerName;
+          html += '<div class="board-row' + (me ? " me" : "") + (i === 0 ? " top1" : "") + '">' +
+            '<span class="rk">' + (i + 1) + '</span>' +
+            '<span class="nm">' + esc(e.name) + (me ? "（你）" : "") + '</span>' +
+            '<span class="dt">' + esc(e.date || "") + '</span>' +
+            '<span class="sc">' + e.score + ' 分</span></div>';
+        });
+        html += '</div>';
+        if(playerName && !entries.some(function(e){ return e.name === playerName; })){
+          html += '<p class="small muted" style="margin-top:10px">你未入頭 50 名住——完成每日挑戰攞到分就有機會上榜。</p>';
+        }
+        box.innerHTML = html;
+      }).catch(function(){
+        box.innerHTML = '<div class="paper empty-note">排行榜暫時連唔到線。<br>唔影響玩遊戲，遲啲再撳「更新」試下。</div>';
+      });
+    }
+    ["openBoardBtn","openBoardBtn2"].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) el.addEventListener("click", openBoard);
+    });
+    $("#boardBack").addEventListener("click", function(){ showView("home"); });
+    $("#boardRefresh").addEventListener("click", loadBoard);
+
+    /* ---------- 完成每日挑戰 → 自動上傳分數 ---------- */
+    function uploadDailyScore(score){
+      if(!playerName) return;
+      apiFetch("/api/leaderboard", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: playerName, score: score, date: dailyKey() })
+      }).then(function(){
+        toast("🏆 今日成績已上傳排行榜");
+      }).catch(function(){
+        toast("成績上傳唔到（未連到伺服器），你嘅分數唔受影響");
+      });
+    }
+    window.__onDailyComplete = function(score){
+      if(playerName){ uploadDailyScore(score); }
+      else { openNameModal(score); }
+    };
+
+    /* ---------- 伺服器每日挑戰（攞唔到就用本地種子題） ---------- */
+    (function fetchServerDaily(){
+      apiFetch("/api/daily").then(function(d){
+        var info = null;
+        if(d){
+          var food = null, type = null, i;
+          if(d.foodId && FOODMAP[d.foodId]) food = FOODMAP[d.foodId];
+          else if(d.food && FOODMAP[d.food]) food = FOODMAP[d.food];
+          else if(d.foodName){ for(i = 0; i < FOODS.length; i++){ if(FOODS[i].name === d.foodName){ food = FOODS[i]; break; } } }
+          if(typeof d.type === "number") type = d.type;
+          else if(d.typeName){ var ti = DAILY_TYPES.indexOf(d.typeName); if(ti >= 0) type = ti; }
+          if(food && type !== null && type >= 0 && type < 4){
+            info = { seed: -1, food: food, type: type, typeName: DAILY_TYPES[type] };
+          } else if(typeof d.seed === "number"){
+            var s = d.seed >>> 0;
+            info = { seed: s, food: FOODS[s % FOODS.length], type: s % 4, typeName: DAILY_TYPES[s % 4] };
+          }
+        }
+        if(info){
+          window.__serverDaily = { date: dailyKey(), info: info };
+          renderDaily();
+        }
+      }).catch(function(){ /* 用返本地日期種子嗰題 */ });
+    })();
+
+    /* ---------- 報錯通道 ---------- */
+    var reportFoodSel = $("#reportFood");
+    reportFoodSel.innerHTML = FOODS.map(function(f){
+      return '<option value="' + esc(f.name) + '">' + esc(f.name) + '</option>';
+    }).join("") + '<option value="">其他／唔肯定</option>';
+    function openReport(foodName){
+      if(foodName) reportFoodSel.value = foodName;
+      $("#reportModal").classList.add("on");
+      document.body.style.overflow = "hidden";
+    }
+    window.__openReport = openReport;
+    function closeReport(){
+      $("#reportModal").classList.remove("on");
+      document.body.style.overflow = "";
+    }
+    $all("[data-close-report]").forEach(function(b){ b.addEventListener("click", closeReport); });
+    $("#gameReportBtn").addEventListener("click", function(){ openReport(""); });
+    var reportSending = false;
+    $("#reportSend").addEventListener("click", function(){
+      if(reportSending) return;
+      reportSending = true;
+      var btn = this;
+      btn.disabled = true; btn.textContent = "傳送中…";
+      apiFetch("/api/report", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: $("#reportType").value, note: $("#reportNote").value.trim(), food: reportFoodSel.value })
+      }).then(function(){
+        reportSending = false; btn.disabled = false; btn.textContent = "傳送報錯";
+        $("#reportNote").value = "";
+        closeReport();
+        toast("✅ 報錯已傳送，多謝你幫手捉錯");
+      }).catch(function(){
+        reportSending = false; btn.disabled = false; btn.textContent = "傳送報錯";
+        toast("傳送唔到（未連到伺服器），遲啲再試");
+      });
+    });
+
+    renderNameChips();
+    loadStats();
+    </script>
+    <script>
+    "use strict";
+    /* ============================================================
+       紙藝街市 3D 場景
+       - Three.js：摺紙檔口鉸鏈彈起、紙雲、紙樹、燈籠
+       - three.quarks：蒸氣 + 金粉粒子系統（BatchedRenderer）
+       - postprocessing：UnrealBloom 光暈 + 雙向 TiltShift 微縮感
+       載入失敗會自動退回靜態紙面（.no3d），唔影響其他功能。
+       ============================================================ */
+    window.__sceneDiag = { three:false, quarks:false, composer:false, error:"" };
+    (function initHero(){
+      var stage = document.getElementById("heroStage");
+      var canvas = document.getElementById("gl");
+      var active = true, heroVisible = true;
+      window.__heroSetActive = function(v){ heroVisible = v; };
+      if(!window.THREE){ stage.classList.add("no3d"); window.__sceneDiag.error = "three missing"; return; }
+      window.__sceneDiag.three = true;
+      try{
+
+      var W = stage.clientWidth || 800, H = Math.max(210, stage.clientHeight || 330);
+      var renderer = new THREE.WebGLRenderer({ canvas:canvas, antialias:true, alpha:false });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+      renderer.setSize(W, H);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputEncoding = THREE.sRGBEncoding;
+
+      var scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xcfe6ef);
+      scene.fog = new THREE.Fog(0xd8e8d8, 26, 46);
+
+      var camera = new THREE.PerspectiveCamera(30, W/H, 0.1, 100);
+      var camBase = new THREE.Vector3(8.6, 7.4, 10.6);
+      camera.position.copy(camBase);
+      camera.lookAt(0, 0.6, 0);
+
+      /* 燈光：一盞暖色主光（低角度側光）＋ 半球補光，紙面全漫反射 */
+      var hemi = new THREE.HemisphereLight(0xfff4da, 0x9a7d55, 0.85);
+      scene.add(hemi);
+      var sun = new THREE.DirectionalLight(0xffdfae, 1.15);
+      sun.position.set(7, 11, 5);
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(2048, 2048);
+      sun.shadow.camera.left = -11; sun.shadow.camera.right = 11;
+      sun.shadow.camera.top = 11; sun.shadow.camera.bottom = -11;
+      sun.shadow.camera.far = 32; sun.shadow.bias = -0.0006;
+      sun.shadow.radius = 4;
+      scene.add(sun);
+      var fill = new THREE.DirectionalLight(0xdceeff, 0.3);
+      fill.position.set(-6, 5, 8); scene.add(fill);
+
+      var INK = 0x3d2b1a;
+      function paperMat(color, opts){
+        var m = new THREE.MeshLambertMaterial(Object.assign({ color:color }, opts||{}));
+        return m;
+      }
+      function edgeBox(w, h, d, color, x, y, z, ry){
+        var g = new THREE.Group();
+        var core = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), paperMat(color));
+        core.castShadow = true; core.receiveShadow = true;
+        var edge = new THREE.LineSegments(
+          new THREE.EdgesGeometry(core.geometry),
+          new THREE.LineBasicMaterial({ color:INK, transparent:true, opacity:0.55 }));
+        g.add(core); g.add(edge);
+        g.position.set(x||0, y||0, z||0); if(ry) g.rotation.y = ry;
+        return g;
+      }
+      function stripeTexture(c1, c2){
+        var cv = document.createElement("canvas"); cv.width = 256; cv.height = 64;
+        var cx = cv.getContext("2d");
+        for(var i=0;i<8;i++){ cx.fillStyle = i%2? c1 : c2; cx.fillRect(i*32, 0, 32, 64); }
+        cx.fillStyle = "rgba(61,43,26,.16)"; cx.fillRect(0, 56, 256, 8);
+        var t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding;
+        return t;
+      }
+      function groundTexture(){
+        var cv = document.createElement("canvas"); cv.width = cv.height = 512;
+        var cx = cv.getContext("2d");
+        cx.fillStyle = "#e7d6a8"; cx.fillRect(0,0,512,512);
+        cx.strokeStyle = "rgba(140,105,55,.20)"; cx.lineWidth = 2;
+        for(var i=0;i<=8;i++){ cx.beginPath(); cx.moveTo(i*64,0); cx.lineTo(i*64,512); cx.stroke(); cx.beginPath(); cx.moveTo(0,i*64); cx.lineTo(512,i*64); cx.stroke(); }
+        for(var j=0;j<260;j++){ cx.fillStyle = "rgba(120,88,44,"+(Math.random()*0.05)+")"; cx.fillRect(Math.random()*512, Math.random()*512, 3, 2); }
+        var t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding;
+        t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3,3);
+        return t;
+      }
+      function softDotTexture(){
+        var cv = document.createElement("canvas"); cv.width = cv.height = 64;
+        var cx = cv.getContext("2d");
+        var g = cx.createRadialGradient(32,32,2,32,32,30);
+        g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.55, "rgba(255,255,255,.45)"); g.addColorStop(1, "rgba(255,255,255,0)");
+        cx.fillStyle = g; cx.fillRect(0,0,64,64);
+        return new THREE.CanvasTexture(cv);
+      }
+      var dotTex = softDotTexture();
+
+      /* 地面：印咗格仔嘅紙地 */
+      var ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshLambertMaterial({ map:groundTexture() }));
+      ground.rotation.x = -Math.PI/2; ground.receiveShadow = true;
+      scene.add(ground);
+      /* 紙地台 */
+      var base = edgeBox(15.5, 0.5, 11.5, 0xdcc491, 0, 0.25, 0);
+      scene.add(base);
+
+      /* ---------- 檔口（摺紙盒摺結構） ---------- */
+      var stalls = [];
+      function vegBlob(color, s){
+        var m = new THREE.Mesh(new THREE.IcosahedronGeometry(s, 0), paperMat(color));
+        m.castShadow = true; m.scale.y = 0.78;
+        return m;
+      }
+      function buildStall(cfg){
+        var g = new THREE.Group();
+        /* 檯身（摺盒） */
+        g.add(edgeBox(4.6, 1.05, 2.3, cfg.body, 0, 0.53+0.5, 0));
+        g.add(edgeBox(4.9, 0.14, 2.6, cfg.trim, 0, 1.62, 0));
+        /* 四支柱 */
+        [[-2.15,-1.05],[2.15,-1.05],[-2.15,1.05],[2.15,1.05]].forEach(function(p){
+          var post = new THREE.Mesh(new THREE.BoxGeometry(0.13, 2.5, 0.13), paperMat(0x8a6844));
+          post.position.set(p[0], 2.8, p[1]); post.castShadow = true; g.add(post);
+        });
+        /* 帳篷頂（條紋紙，微微斜） */
+        var awn = new THREE.Mesh(new THREE.BoxGeometry(5.3, 0.09, 3.1),
+          new THREE.MeshLambertMaterial({ map:stripeTexture(cfg.awn[0], cfg.awn[1]) }));
+        awn.position.set(0, 4.12, 0); awn.rotation.x = 0.1; awn.castShadow = true;
+        g.add(awn);
+        var awnEdge = new THREE.LineSegments(new THREE.EdgesGeometry(awn.geometry), new THREE.LineBasicMaterial({ color:INK, transparent:true, opacity:0.5 }));
+        awnEdge.position.copy(awn.position); awnEdge.rotation.copy(awn.rotation); g.add(awnEdge);
+        /* 貨箱＋紙餸 */
+        cfg.goods.forEach(function(good, gi){
+          var gx = -1.5 + gi*1.5;
+          var crate = edgeBox(1.3, 0.42, 1.7, 0xa9743f, gx, 1.9, 0);
+          g.add(crate);
+          for(var k=0;k<5;k++){
+            var b = vegBlob(good[k % good.length], 0.27 + (k%3)*0.05);
+            b.position.set(gx - 0.35 + (k%2)*0.62 + (k===4? -0.3:0), 2.22 + (k===4? 0.16:0), -0.45 + (k%3)*0.45);
+            b.rotation.set(k*1.3, k*2.1, 0);
+            g.add(b);
+          }
+          /* 價錢牌 */
+          var tag = new THREE.Group();
+          var stick = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.5, 0.04), paperMat(0x8a6844));
+          stick.position.y = 0.25; tag.add(stick);
+          var card = new THREE.Mesh(new THREE.PlaneGeometry(0.52, 0.34), new THREE.MeshLambertMaterial({ color:0xfff6da, side:THREE.DoubleSide }));
+          card.position.y = 0.62; tag.add(card);
+          tag.position.set(gx + 0.42, 2.1, 0.62); tag.rotation.z = 0.1; tag.rotation.y = -0.2;
+          g.add(tag);
+        });
+        /* 燈籠（自發光，畀 Bloom 捉住） */
+        var lampMat = new THREE.MeshBasicMaterial({ color:0xffb03a });
+        [-1.9, 1.9].forEach(function(lx){
+          var str = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.4, 0.03), paperMat(0x5c4630));
+          str.position.set(lx, 3.85, 1.35); g.add(str);
+          var lamp = new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 10), lampMat);
+          lamp.scale.y = 1.2; lamp.position.set(lx, 3.55, 1.35);
+          lamp.userData.sway = Math.random()*6;
+          g.add(lamp); lamps.push(lamp);
+        });
+        g.position.set(cfg.x, 0.5, cfg.z);
+        g.rotation.y = cfg.ry || 0;
+        /* 鉸鏈摺起狀態：繞住底部後邊摺低 */
+        g.userData.hinge = { t: -1.5 - stalls.length*0.35, delay: cfg.delay||0 };
+        scene.add(g);
+        stalls.push(g);
+        return g;
+      }
+      var lamps = [];
+      var vegStall = buildStall({ x:-3.4, z:-0.6, ry:0.16, body:0xb5763e, trim:0x8a5a2e, awn:["#cf4a2c","#fff3da"],
+        goods:[[0x5d9c3f,0x7cb657,0x4c9440],[0xd94f30,0xe86a45,0xc9401f],[0x6fa845,0xe9a13b,0x87bc57]] });
+      var fishStall = buildStall({ x:3.4, z:-0.9, ry:-0.14, delay:0.25, body:0x7d99a8, trim:0x55707f, awn:["#2e7d74","#fff3da"],
+        goods:[[0xb9ccd4,0x8fa8b5,0xd7e4e8],[0xd97b4f,0xe89a6d,0xc95f33],[0x9a8a76,0xb3a28a,0x8fa8b5]] });
+      /* 蒸籠（冒蒸氣） */
+      var steamer = new THREE.Group();
+      for(var si=0; si<3; si++){
+        var ring = new THREE.Mesh(new THREE.CylinderGeometry(0.52 - si*0.03, 0.55 - si*0.03, 0.3, 14), paperMat(0xd9b878));
+        ring.position.y = 0.15 + si*0.3; ring.castShadow = true; steamer.add(ring);
+      }
+      var lid = new THREE.Mesh(new THREE.ConeGeometry(0.55, 0.3, 14), paperMat(0xc9a55e));
+      lid.position.y = 1.05; lid.castShadow = true; steamer.add(lid);
+      steamer.position.set(0.1, 1.05, 1.9); scene.add(steamer);
+
+      /* 紙樹（十字摺）＋紙雲＋紙雀 */
+      function paperTree(x, z, s){
+        var g = new THREE.Group();
+        var trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.13, 0.9, 7), paperMat(0x8a6844));
+        trunk.position.y = 0.45; trunk.castShadow = true; g.add(trunk);
+        var leafMat = paperMat(0x5d8a44, { side:THREE.DoubleSide });
+        [0, Math.PI/2].forEach(function(r){
+          var p = new THREE.Mesh(new THREE.CircleGeometry(0.85, 7), leafMat);
+          p.position.y = 1.35; p.rotation.y = r; p.castShadow = true; g.add(p);
+        });
+        var top = new THREE.Mesh(new THREE.ConeGeometry(0.55, 0.8, 7), paperMat(0x6da34a));
+        top.position.y = 1.8; top.castShadow = true; g.add(top);
+        g.position.set(x, 0.5, z); g.scale.setScalar(s||1);
+        scene.add(g); return g;
+      }
+      paperTree(-6.6, -3.4, 1.15); paperTree(6.8, -3.8, 0.95); paperTree(-6.9, 2.6, 0.8); paperTree(7.0, 2.2, 1.05);
+      var clouds = [];
+      function paperCloud(x, y, z, s){
+        var g = new THREE.Group(); var m = paperMat(0xffffff);
+        [[0,0,0,0.62],[-0.55,-0.06,0.06,0.42],[0.55,-0.05,-0.04,0.46],[0.1,0.16,-0.05,0.4]].forEach(function(p){
+          var b = new THREE.Mesh(new THREE.SphereGeometry(p[3], 10, 8), m);
+          b.position.set(p[0], p[1], p[2]); b.scale.y = 0.55; g.add(b);
+        });
+        g.position.set(x, y, z); g.scale.setScalar(s); scene.add(g); clouds.push(g); return g;
+      }
+      paperCloud(-7, 7.6, -6, 1.5); paperCloud(5.5, 8.6, -7.5, 1.9); paperCloud(0.5, 9.4, -9, 1.2);
+
+      /* ---------- three.quarks 粒子：蒸氣＋金粉 ---------- */
+      var batchRenderer = null, burstPS = null, fallbackSteam = null;
+      var QUARKS = window.THREE && THREE.QUARKS;
+      function makeSteamWithQuarks(){
+        var ps = new THREE.QUARKS.ParticleSystem({
+          duration: 3, looping: true,
+          startLife: new THREE.QUARKS.IntervalValue(1.4, 2.4),
+          startSpeed: new THREE.QUARKS.IntervalValue(0.25, 0.5),
+          startSize: new THREE.QUARKS.IntervalValue(0.35, 0.6),
+          startColor: new THREE.QUARKS.ConstantColor(new THREE.Vector4(1, 1, 1, 0.5)),
+          maxParticle: 42,
+          emissionOverTime: new THREE.QUARKS.ConstantValue(14),
+          shape: new THREE.QUARKS.PointEmitter(),
+          material: new THREE.MeshBasicMaterial({ map:dotTex, transparent:true, depthWrite:false, opacity:0.5 }),
+          renderMode: THREE.QUARKS.RenderMode.BillBoard
+        });
+        ps.addBehavior(new THREE.QUARKS.ApplyForce(new THREE.Vector3(0.12, 0.55, 0)));
+        ps.emitter.position.set(0.1, 2.35, 1.9);
+        scene.add(ps.emitter);
+        batchRenderer.addSystem(ps);
+      }
+      function makeBurstWithQuarks(){
+        burstPS = new THREE.QUARKS.ParticleSystem({
+          duration: 0.9, looping: false, autoDestroy: false,
+          startLife: new THREE.QUARKS.IntervalValue(0.5, 0.9),
+          startSpeed: new THREE.QUARKS.IntervalValue(2.2, 4.2),
+          startSize: new THREE.QUARKS.IntervalValue(0.1, 0.22),
+          startColor: new THREE.QUARKS.ConstantColor(new THREE.Vector4(1, 0.72, 0.25, 1)),
+          maxParticle: 60,
+          emissionOverTime: new THREE.QUARKS.ConstantValue(0),
+          emissionBursts: [{ time: 0, count: new THREE.QUARKS.ConstantValue(42), cycle: 1, probability: 1 }],
+          shape: new THREE.QUARKS.SphereEmitter({ radius: 0.3 }),
+          material: new THREE.MeshBasicMaterial({ map:dotTex, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending }),
+          renderMode: THREE.QUARKS.RenderMode.BillBoard
+        });
+        burstPS.addBehavior(new THREE.QUARKS.ApplyForce(new THREE.Vector3(0, -3.2, 0)));
+        burstPS.emitter.visible = false;
+        scene.add(burstPS.emitter);
+        batchRenderer.addSystem(burstPS);
+      }
+      function makeFallbackSteam(){
+        var grp = new THREE.Group(); var sp = [];
+        for(var i=0;i<10;i++){
+          var sm = new THREE.SpriteMaterial({ map:dotTex, transparent:true, opacity:0.32, depthWrite:false });
+          var s = new THREE.Sprite(sm); s.userData.ph = i/10; grp.add(s); sp.push(s);
+        }
+        grp.userData.sprites = sp; scene.add(grp);
+        return grp;
+      }
+      if(QUARKS && QUARKS.BatchedRenderer && QUARKS.ParticleSystem){
+        try{
+          batchRenderer = new QUARKS.BatchedRenderer();
+          scene.add(batchRenderer);
+          makeSteamWithQuarks();
+          makeBurstWithQuarks();
+          window.__sceneDiag.quarks = true;
+        }catch(e){ window.__sceneDiag.error = "quarks: " + e.message; batchRenderer = null; fallbackSteam = makeFallbackSteam(); }
+      } else { fallbackSteam = makeFallbackSteam(); }
+
+      /* ---------- postprocessing：Bloom 光暈＋TiltShift 微縮 ---------- */
+      var composer = null;
+      if(THREE.EffectComposer && THREE.RenderPass && THREE.UnrealBloomPass && THREE.ShaderPass && THREE.HorizontalTiltShiftShader){
+        try{
+          composer = new THREE.EffectComposer(renderer);
+          composer.addPass(new THREE.RenderPass(scene, camera));
+          var bloom = new THREE.UnrealBloomPass(new THREE.Vector2(W, H), 0.32, 0.7, 0.82);
+          composer.addPass(bloom);
+          var tiltH = new THREE.ShaderPass(THREE.HorizontalTiltShiftShader);
+          tiltH.uniforms["h"].value = 0.9 / H; tiltH.uniforms["r"].value = 0.52;
+          composer.addPass(tiltH);
+          var tiltV = new THREE.ShaderPass(THREE.VerticalTiltShiftShader);
+          tiltV.uniforms["v"].value = 0.9 / W; tiltV.uniforms["r"].value = 0.52;
+          composer.addPass(tiltV);
+          window.__sceneDiag.composer = true;
+        }catch(e){ composer = null; window.__sceneDiag.error += " composer: " + e.message; }
+      }
+
+      /* ---------- 互動：拖動轉場景、撳檔口爆金粉 ---------- */
+      var orbit = { az: 0, target: 0, down:false, sx:0 };
+      canvas.addEventListener("pointerdown", function(e){ orbit.down = true; orbit.sx = e.clientX; canvas.setPointerCapture(e.pointerId); });
+      canvas.addEventListener("pointermove", function(e){
+        if(!orbit.down) return;
+        orbit.target += (e.clientX - orbit.sx) * 0.0035; orbit.sx = e.clientX;
+        orbit.target = Math.max(-0.55, Math.min(0.55, orbit.target));
+      });
+      function endDrag(e){ orbit.down = false; }
+      canvas.addEventListener("pointerup", endDrag);
+      canvas.addEventListener("pointercancel", endDrag);
+      var ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+      canvas.addEventListener("click", function(e){
+        var r = canvas.getBoundingClientRect();
+        ptr.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+        ptr.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+        ray.setFromCamera(ptr, camera);
+        var hits = ray.intersectObjects([vegStall, fishStall], true);
+        if(hits.length){
+          var st = hits[0].object; while(st.parent && stalls.indexOf(st) < 0) st = st.parent;
+          st.userData.bounce = 1;
+          if(burstPS){
+            burstPS.emitter.position.copy(hits[0].point);
+            burstPS.emitter.visible = true; burstPS.restart();
+          }
+          if(window.__blipAt) window.__blipAt();
+        }
+      });
+
+      /* ---------- 尺寸／主循環 ---------- */
+      function resize(){
+        var w = stage.clientWidth, h = stage.clientHeight;
+        if(!w || !h) return;
+        renderer.setSize(w, h);
+        camera.aspect = w / h; camera.updateProjectionMatrix();
+        if(composer) composer.setSize(w, h);
+      }
+      if(window.ResizeObserver) new ResizeObserver(resize).observe(stage);
+      window.addEventListener("resize", resize);
+
+      var clock = new THREE.Clock();
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function spring(cur, target, vel, stiff, damp, dt){
+        var f = (target - cur) * stiff; vel += f * dt; vel *= Math.exp(-damp * dt);
+        return [cur + vel * dt, vel];
+      }
+      var hingeState = stalls.map(function(){ return { a:-Math.PI/2 * 0.92, v:0 }; });
+      function animate(){
+        requestAnimationFrame(animate);
+        if(!active || !heroVisible || document.hidden) return;
+        var dt = Math.min(clock.getDelta(), 0.05);
+        var t = clock.elapsedTime;
+        /* 檔口鉸鏈彈起 */
+        stalls.forEach(function(g, i){
+          var hs = hingeState[i];
+          var target = (t > 0.25 + i*0.28) ? 0 : -Math.PI/2 * 0.92;
+          var r = spring(hs.a, target, hs.v, 60, 7.5, dt); hs.a = r[0]; hs.v = r[1];
+          var bounce = g.userData.bounce || 0;
+          if(bounce > 0){ g.userData.bounce = Math.max(0, bounce - dt*2.2); }
+          var bs = bounce > 0 ? Math.sin(bounce * Math.PI) * 0.14 : 0;
+          g.rotation.x = reduceMotion? 0 : hs.a;
+          g.position.y = 0.5 + bs;
+          g.rotation.z = bs * 0.4;
+        });
+        /* 紙雲漂移、燈籠輕搖 */
+        clouds.forEach(function(c, i){ c.position.x += Math.sin(t*0.07 + i*2.1) * 0.0012 + 0.0022; if(c.position.x > 13) c.position.x = -13; });
+        lamps.forEach(function(l){ l.rotation.z = Math.sin(t*1.4 + l.userData.sway) * 0.08; l.position.x += Math.sin(t*1.4 + l.userData.sway) * 0.0006; });
+        /* 後備蒸氣 */
+        if(fallbackSteam){
+          fallbackSteam.userData.sprites.forEach(function(s){
+            var ph = (t * 0.14 + s.userData.ph) % 1;
+            s.position.set(0.1 + Math.sin(ph*7 + s.userData.ph*9) * 0.16, 2.2 + ph*1.5, 1.9);
+            var sc = 0.4 + ph*0.9; s.scale.set(sc, sc, 1);
+            s.material.opacity = 0.34 * (1 - ph) * Math.min(1, ph*5);
+          });
+        }
+        if(batchRenderer) batchRenderer.update(dt);
+        /* 鏡頭：跟 orbit 微微環繞＋呼吸浮動 */
+        orbit.az += (orbit.target - orbit.az) * Math.min(1, dt*5);
+        var cx = camBase.x * Math.cos(orbit.az) - camBase.z * Math.sin(orbit.az) * 0.4;
+        var cz = camBase.z * Math.cos(orbit.az) + camBase.x * Math.sin(orbit.az) * 0.4;
+        camera.position.set(cx, camBase.y + (reduceMotion? 0 : Math.sin(t*0.5)*0.12), cz);
+        camera.lookAt(0, 0.6, 0);
+        if(composer) composer.render(); else renderer.render(scene, camera);
+      }
+      animate();
+      resize();
+      }catch(e){
+        stage.classList.add("no3d");
+        window.__sceneDiag.error = String(e && e.message || e);
+      }
+    })();
+    /* 檔口撳中嗰陣俾主程式嗶一聲 */
+    window.__blipAt = function(){ try{ blip(740, .07, "sine"); }catch(e){} };
+    </script>
+  </body>
+</html>

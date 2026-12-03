@@ -1,0 +1,1 @@
+{"dependencies":{"@vercel/kv":"^3.0.0"},"description":"街市揀餸王 — 教人喺街市揀新鮮食材嘅遊戲＋工具，免費玩，唔使開帳戶","name":"jie-shi-jian-song-wang","private":true,"scripts":{"dev":"vercel dev"},"type":"module","version":"1.0.0"}
